@@ -269,6 +269,7 @@ THREE.ColorManagement.enabled = false; // colours show exactly as written
 const DOCS = window.MACHINE_DOCS;
 const $ = (id) => document.getElementById(id);
 const V3 = THREE.Vector3, DEG = Math.PI / 180;
+const HOME_AZ = -68; // degrees: looks into the opened sector of machine.js
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const ease = (x) => x * x * (3 - 2 * x);
 const now = () => performance.now() / 1000;
@@ -404,19 +405,21 @@ const TONES = {
   steel: '#d6d9df', steel2: '#939eaf', alu: '#c5ced8', concrete: '#98948c', dark: '#46536a', gold: '#d6ae4c', uranium: '#5f6876', copper: '#b3694b',
   glass: '#5396af', crystal: '#7fc4bd', crystal2: '#a99bd6', lens: '#93c2e4', film: '#a8d3c4', silicon: '#75869c', diamond: '#cddfe8',
   dopedDiamond: '#5b7f9f', ice: '#9accea', vapour: '#cbe6fb', slab: '#bb8fc4', lamp: '#e3d8ab', mirror: '#a9bdd3', accent: '#34918f',
-  uv: '#8f6bff', ir: '#d9534f',
+  frame: '#4f6b9c', plastic: '#e39a62', plastic2: '#b9683c',
+  uv: '#8f6bff', uv2: '#8f6bff', ir: '#d9534f', xray: '#f0a53a',
 };
 const TONE_NAMES = {
   steel: 'Steel', steel2: 'Steel, second part', alu: 'Aluminium', concrete: 'Concrete', dark: 'Housing', gold: 'Gold', uranium: 'Uranium', copper: 'Copper',
   glass: 'Window glass', crystal: 'Doubler crystal', crystal2: 'Tripler crystal', lens: 'Lens', film: 'Thin film', silicon: 'Silicon', diamond: 'Diamond',
   dopedDiamond: 'Tungsten-doped diamond', ice: 'Deuterium-tritium ice', vapour: 'Deuterium-tritium vapour', slab: 'Laser glass slab', lamp: 'Flashlamp', mirror: 'Mirror', accent: 'Instrument',
+  frame: 'Painted steel frame', plastic: 'Plastic with silicon', plastic2: 'Deuterated plastic', uv2: 'One beam at its real width (false colour)', xray: 'X-rays (false colour)',
   uv: 'Ultraviolet laser light (false colour)', ir: 'Infrared laser light (false colour)',
 };
-const LIGHT = new Set(['uv', 'ir']), CLEAR = new Set(['glass', 'lens', 'film', 'vapour']);
+const LIGHT = new Set(['uv', 'uv2', 'ir', 'xray']), CLEAR = new Set(['glass', 'lens', 'film', 'vapour']);
 const SATIN = new Set(['alu', 'gold', 'dark']);
-const MATTE = new Set(['accent', 'concrete', 'ice', 'crystal', 'crystal2', 'slab', 'lamp', 'silicon', 'diamond', 'dopedDiamond']);
-const LIGHT_BLUEPRINT = { uv: '#d9ccff', ir: '#ffd79a' };
-const GREYS = { dark: 0.55, uranium: 0.6, dopedDiamond: 0.66, accent: 0.72, silicon: 0.76, copper: 0.8, steel2: 0.86, concrete: 0.86, slab: 0.88, gold: 0.9, crystal2: 0.9 };
+const MATTE = new Set(['accent', 'concrete', 'ice', 'crystal', 'crystal2', 'slab', 'lamp', 'silicon', 'diamond', 'dopedDiamond', 'frame', 'plastic', 'plastic2']);
+const LIGHT_BLUEPRINT = { uv: '#d9ccff', uv2: '#d9ccff', ir: '#ffd79a', xray: '#ffd79a' };
+const GREYS = { frame: 0.62, plastic: 0.84, plastic2: 0.66, dark: 0.55, uranium: 0.6, dopedDiamond: 0.66, accent: 0.72, silicon: 0.76, copper: 0.8, steel2: 0.86, concrete: 0.86, slab: 0.88, gold: 0.9, crystal2: 0.9 };
 const HOLO_COLOR = new THREE.Color('#3880d2'), HOLO_SILVER = new THREE.Color('#b0bde2'), SILVER_TONES = new Set(['steel', 'steel2', 'alu', 'mirror']);
 let activeTheme = Object.hasOwn(THEMES, document.documentElement.dataset.theme) ? document.documentElement.dataset.theme : 'lab';
 let holo = activeTheme === 'dark', greyscale = activeTheme === 'greyscale', blueprint = activeTheme === 'blueprint';
@@ -591,7 +594,7 @@ const FRAG_GHOST = /* glsl */`
     gl_FragColor = vec4(col, uGhost * (0.24 + 0.76 * rim));
   }`;
 // Laser light: a calm translucent sheet of one colour. Normal blending keeps crossing beams at that colour, so the
-// centre where 192 beams meet never burns out to white; within uCore of it each beam also fades.
+// centre where 60 beams meet never burns out to white; within uCore of it each beam also fades.
 const VERT_LIGHT = /* glsl */`
   varying vec3 vN, vW;
   void main() {
@@ -698,7 +701,7 @@ checkData(subNames);
 if (solids.length > 4095) console.error(`${solids.length} meshes: the pick buffer holds 4095`);
 // One scale per stage. `half` is the half-height that zoom 1 shows; S is the workbench's 1 cm of a 5 m machine, so line
 // and shadow thresholds look alike at every scale. Only the active stage is ever drawn, picked, framed or exploded.
-const STAGE_VIEW = { // HOME_AZ looks at the middle of the opened sector
+const STAGE_VIEW = {
   path: { az: -90, el: 14, zMax: 120, light: 1.4 },
   chamber: { az: HOME_AZ, el: 16, zMax: 6000, core: 0.6, floor: true },
   target: { az: HOME_AZ, el: 16, zMax: 900, cut: true, light: 0.8 },
