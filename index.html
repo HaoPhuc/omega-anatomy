@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>National Ignition Facility · Interactive anatomy</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-21 -21 42 42' fill='none'%3E%3Crect x='-21' y='-21' width='42' height='42' rx='9' fill='%23121821'/%3E%3Ccircle r='12' stroke='%23f0f5ff' stroke-width='3' pathLength='8' stroke-dasharray='.62 .38' stroke-dashoffset='-.19'/%3E%3Cpath d='M18.0 0.0L4.4 0.0M12.7 12.7L3.1 3.1M0.0 18.0L0.0 4.4M-12.7 12.7L-3.1 3.1M-18.0 0.0L-4.4 0.0M-12.7 -12.7L-3.1 -3.1M-0.0 -18.0L-0.0 -4.4M12.7 -12.7L3.1 -3.1' stroke='%23a98bff' stroke-width='2.2'/%3E%3Ccircle r='2.6' fill='%23ff994f'/%3E%3C/svg%3E">
+<title>OMEGA laser · Interactive anatomy</title>
+<meta name="description" content="Interactive 3D anatomy of OMEGA, the 60-beam laser at the University of Rochester. Open the target chamber, follow the beams and see direct drive next to indirect drive. Reference only.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-21 -21 42 42' fill='none'%3E%3Crect x='-21' y='-21' width='42' height='42' rx='9' fill='%23121821'/%3E%3Ccircle r='13.6' stroke='%23f0f5ff' stroke-width='2.6'/%3E%3Cpath d='M0.0 -18.4L0.0 -5.4M17.5 -5.7L5.1 -1.7M10.8 14.9L3.2 4.4M-10.8 14.9L-3.2 4.4M-17.5 -5.7L-5.1 -1.7M10.8 -14.9L3.2 -4.4M17.5 5.7L5.1 1.7M0.0 18.4L0.0 5.4M-17.5 5.7L-5.1 1.7M-10.8 -14.9L-3.2 -4.4' stroke='%23a98bff' stroke-width='2.2'/%3E%3Ccircle r='3.4' fill='%23ff994f'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="workspace.css">
-<link rel="stylesheet" href="nif.css">
+<link rel="stylesheet" href="omega.css">
 <script>
 (function(){var v={lab:1,greyscale:1,blueprint:1,dark:1},m=/[?#&]theme=([a-z]+)/.exec(location.hash+'&'+location.search),t=m&&m[1]==='drawing'?'lab':m&&v.hasOwnProperty(m[1])?m[1]:null;if(!t)try{var s=localStorage.getItem('anatomy-theme');if(s&&v.hasOwnProperty(s))t=s}catch(e){}t=t||'lab';var r=document.documentElement;r.dataset.theme=t;r.classList.toggle('holo',t==='dark');r.classList.toggle('greyscale',t==='greyscale');r.classList.toggle('blueprint',t==='blueprint');r.classList.remove('t-drawing','t-greyscale','t-blueprint','t-dark');r.classList.add(t==='lab'?'t-drawing':'t-'+t)})();
 </script>
@@ -20,17 +21,18 @@
     <div class="ts-r1">
       <div class="brand">
         <svg class="brand-mark" viewBox="-21 -18 42 36" fill="none" aria-hidden="true">
-          <circle class="bm-shell" r="11.6" stroke-width="3" pathLength="8" stroke-dasharray=".62 .38" stroke-dashoffset="-.19"/>
-          <path class="bm-beam" stroke-width="2" d="M17.4 0.0L4.6 0.0M12.3 12.3L3.3 3.3M0.0 17.4L0.0 4.6M-12.3 12.3L-3.3 3.3M-17.4 0.0L-4.6 0.0M-12.3 -12.3L-3.3 -3.3M-0.0 -17.4L-0.0 -4.6M12.3 -12.3L3.3 -3.3"/>
-          <circle class="bm-target" r="2.4"/>
+          <circle class="bm-shell" r="13.2" stroke-width="2.2"/>
+          <path class="bm-net" stroke-width="1" d="M0.0 -7.4L7.0 -2.3L4.3 6.0L-4.3 6.0L-7.0 -2.3ZM0.0 -7.4L0.0 -13.6M7.0 -2.3L12.9 -4.2M4.3 6.0L8.0 11.0M-4.3 6.0L-8.0 11.0M-7.0 -2.3L-12.9 -4.2"/>
+          <path class="bm-beam" stroke-width="2" d="M10.2 -14.1L3.1 -4.2M16.5 5.4L4.9 1.6M0.0 17.4L0.0 5.2M-16.5 5.4L-4.9 1.6M-10.2 -14.1L-3.1 -4.2"/>
+          <circle class="bm-target" r="3"/>
         </svg>
-        <h1>NIF<span class="sr-only"> · Anatomy of the National Ignition Facility</span></h1>
+        <h1>OMEGA<span class="sr-only"> · Anatomy of the 60-beam laser</span></h1>
       </div>
       <nav class="ts-tabs" aria-label="Study workspace">
         <button type="button" id="tsExplore" aria-label="Study overview" aria-controls="inspBody" aria-current="page">Study</button>
         <button type="button" id="tsApart" aria-label="Take apart: separation reference" aria-controls="dialog" title="Which parts separate in this study model">Take apart</button>
         <button type="button" id="tsInstall" aria-label="Install reference sheets" aria-controls="install" title="Joints in this drawing, drawn quantities and missing owner data">Install</button>
-        <a id="tsDocs" class="ts-doc" href="#" download="NIF-reference.html" title="Download the NIF study reference">Documentation <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8m-3-3 3 3 3-3M2 10v3h12v-3"/></svg></a>
+        <a id="tsDocs" class="ts-doc" href="#" download="OMEGA-reference.html" title="Download the OMEGA study reference">Documentation <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8m-3-3 3 3 3-3M2 10v3h12v-3"/></svg></a>
         <span id="tsPart" hidden>Inspecting · <b id="tsPartName"></b></span>
       </nav>
       <div class="ts-util">
@@ -59,7 +61,7 @@
   </header>
 
   <figure class="view" id="card">
-    <div class="stage" id="stage" tabindex="0" role="application" aria-label="3D model of the National Ignition Facility in four views. Drag to turn, right-drag to pan, scroll to zoom, double-click a part to inspect it on its own.">
+    <div class="stage" id="stage" tabindex="0" role="application" aria-label="3D model of the OMEGA laser in four views. Drag to turn, right-drag to pan, scroll to zoom, double-click a part to inspect it on its own.">
       <canvas id="canvas" tabindex="0" aria-describedby="viewDesc"></canvas>
     </div>
     <svg class="draft" id="draft" aria-hidden="true"></svg>
@@ -126,7 +128,7 @@
       <button type="button" id="bClearSelected" aria-label="Clear selection" title="Clear selection">✕</button>
     </div>
     <div class="stage-badge" id="stageBadge"><b id="badgeName"></b><span id="badgeNote"></span><div class="scale" id="badgeScale" aria-hidden="true"><i></i><span></span></div></div>
-    <button type="button" class="target-call" id="targetCall" hidden title="Open the target view, drawn 1000 times larger"><b>Target: 11 mm tall</b><span>Open the target view</span></button>
+    <button type="button" class="target-call" id="targetCall" hidden title="Open the target view, drawn 1000 times larger"><b id="callName"></b><span>Open the target view</span></button>
     <svg class="triad" id="triad" viewBox="-42 -42 84 84" aria-label="Orientation. Click an axis to look along it." role="group"></svg>
       <div class="loupe" id="loupe" aria-hidden="true" hidden><span></span><canvas></canvas></div>
       <div id="notice" hidden></div>
@@ -288,16 +290,12 @@ const tagLabel = (t) => (srcById.has(t) ? `Published · ${t}` : TAGS[t] || t);
 const tagList = (t) => (Array.isArray(t) ? t : [t]);
 function chip(t) { const c = el(srcById.has(t)?'a':'span', `chip ${srcById.has(t) ? 'src' : t}`, tagLabel(t)); if(srcById.has(t)){c.href=srcById.get(t).url;c.target='_blank';c.rel='noopener'} c.title = srcById.has(t) ? srcById.get(t).title : TAG_KEY[t] || ''; return c; }
 // What the drawing takes from publications and what it makes up, said once and used by the dialog and the download.
-const SCOPE = [
- ['Published geometry', 'The directions of all 192 beams, 72 beam ports and 110 diagnostic ports; port diameters of the diagnostic ports; the chamber wall and its concrete; the hohlraum outline; the thickness of every capsule layer; the lengths of the laser bays and the size of the target bay.'],
- ['Schematic geometry', 'The shapes of the final optics assemblies, positioners, diagnostics, pedestal, first wall panels, thermal package and cooling arms. The layout of the buildings. The whole beam path view, which has no scale.'],
- ['Colours', 'The laser light is invisible. Violet marks the ultraviolet light and brick red the infrared light.'],
-];
+const PAGE = DOCS.PAGE, SCOPE = PAGE.scope;
 function showDialog(sources){
  const body=$('contents');body.replaceChildren();
  $('modalTitle').textContent=sources?'Sources and scope':'Viewer controls';
  if(sources){
- body.append(el('p','','National Ignition Facility · Lawrence Livermore National Laboratory, United States. Reference only. This study model cannot establish dimensions or maintenance procedures.'));
+ body.append(el('p','',PAGE.name+' · '+PAGE.owner+'. Reference only. This study model cannot establish dimensions or maintenance procedures.'));
  for(const [head,text] of SCOPE)body.append(el('h3','',head),el('p','',text));
  body.append(el('h3','','Sources'));
  for(const s of DOCS.SOURCES){
@@ -308,13 +306,13 @@ function showDialog(sources){
  for(const [name,why,t] of DOCS.NOT_DRAWN){const row=el('p','',name+' — '+why+' ');row.append(chip(t));body.append(row)}
  }else{
  for(const [title,desc] of [
- ['Change the scale','Use the Scale buttons or press S to go from the buildings to one beam, the chamber and the target. The badge on the diagram says how large the view is. In the open chamber the label at the centre opens the target view.'],
+ ['Change the view','Use the Scale buttons or press S to go from one beam to the chamber, the target and the comparison of the two ways to drive a capsule. The badge on the diagram says how large the view is. In the open chamber the label at the centre opens the target view.'],
  ['Explore','Drag or use arrow keys to orbit. Shift-drag or right-drag to pan. Scroll, pinch or press + and − to zoom. Press 0 to reset the view.'],
  ['Look inside','Press C for the cutaway. Press B to show or hide the laser beams.'+(vessel ? ' Press H or use '+vessel.label+' to hide or restore '+vessel.names+' without moving the camera.' : '')],
  ['Choose a component','Press / to search all four views. Select to read the record. Double-click, press I or use the arrow in the list to inspect. On a phone scroll down to the record and tap Diagram to return.'],
  ['Separate the parts','E toggles the exploded view. In inspection use comma and period to cycle pieces and G for the ghost. Press T for a breakdown where available. Use [ and ] to adjust spread.'],
- ['Inside a final optics assembly','Inspect the final optics assemblies and press T. One assembly opens and its optics separate along the beam, in the order the light meets them.'],
- ['Lawson chart','The Lawson tab places one NIF shot beside magnetic machines and explains how to compare them.'],
+ ...PAGE.help,
+ ['Lawson chart','The Lawson tab places one OMEGA shot beside NIF and magnetic machines and explains how to compare them.'],
  ['Install','Install lists the joints that open in this drawing, with drawn quantities and the data an owner must still supply. Tick joints to build a kit, then print it or download a CSV file.'],
  ['Sheets and links','Hover to preview. Select a sub-part to keep its sheet beside the part. Drag a sheet by its bar, or resize it at the corner. Press Z to zoom to a sub-part and L to tidy. On a phone the sheets sit in a drawer at the bottom, and More holds the other controls. Hold a finger still for a magnifier. Use × to close a sheet. Esc goes back one level. Copy link saves the current view. Local links require the same files.']
  ])body.append(el('h3','',title),el('p','',desc));
@@ -700,11 +698,11 @@ checkData(subNames);
 if (solids.length > 4095) console.error(`${solids.length} meshes: the pick buffer holds 4095`);
 // One scale per stage. `half` is the half-height that zoom 1 shows; S is the workbench's 1 cm of a 5 m machine, so line
 // and shadow thresholds look alike at every scale. Only the active stage is ever drawn, picked, framed or exploded.
-const STAGE_VIEW = {
-  facility: { az: -58, el: 34, zMax: 200 },
+const STAGE_VIEW = { // HOME_AZ looks at the middle of the opened sector
   path: { az: -90, el: 14, zMax: 120, light: 1.4 },
-  chamber: { az: -68, el: 22, zMax: 2500, core: 1.2, floor: true },
-  target: { az: -68, el: 16, zMax: 900, cut: true, light: 0.55 }, // 96 beams through each end hole
+  chamber: { az: HOME_AZ, el: 16, zMax: 6000, core: 0.6, floor: true },
+  target: { az: HOME_AZ, el: 16, zMax: 900, cut: true, light: 0.8 },
+  compare: { az: -90, el: 12, zMax: 900, cut: true, light: 0.7 },
 };
 const STAGE = {};
 for (const doc of DOCS.STAGES) {
@@ -725,7 +723,7 @@ const HOME_STAGE = 'chamber';
 const here = () => STAGE[state.stage];
 // A part made of light alone is switched by Beams in the stages where the beams can be in the way.
 const isLight = (part) => piecesOf.get(part)?.every((pc) => pc.userData.meshes.every((m) => m.userData.light));
-const BEAM_PARTS = new Set(DOCS.PARTS.filter((p) => ['chamber', 'target'].includes(p.stage) && isLight(p.id)).map((p) => p.id));
+const BEAM_PARTS = new Set(DOCS.PARTS.filter((p) => ['chamber', 'target', 'compare'].includes(p.stage) && isLight(p.id)).map((p) => p.id));
 const fit = { half: STAGE[HOME_STAGE].half };
 const comesApart = (part) => (piecesOf.get(part) || []).some((pc) => pc.userData.meshes.some((m) => m.userData.ex.lengthSq() > 1e-12));
 const subsOf = (part) => { const out = new Map(); for (const pc of piecesOf.get(part) || []) for (const sub of new Set(pc.userData.meshes.map((m) => m.userData.sub))) out.set(sub, (out.get(sub) || 0) + 1); return out; };
@@ -997,7 +995,7 @@ function renderDraft(scaleLabel,barWidth=0){
   +`<rect x="${pad+4}" y="${pad+4}" width="${w-2*pad-8}" height="${h-bottom-2*pad-8}" fill="none" stroke="#eef4ff" stroke-opacity="0.24" stroke-width="0.7"/>`
   +`<g transform="translate(${bx},${by})" fill="#eef4ff"><rect width="${bw}" height="${bh}" fill="#123156cc" stroke="#eef4ff" stroke-opacity="0.65"/>`
   +`<line x1="0" y1="27" x2="${bw}" y2="27" stroke="#eef4ff" stroke-opacity="0.35"/>`
-  +`<text class="dl-left" x="10" y="14" font-size="11" font-weight="700" letter-spacing="0.05em">NIF · ${here().name.toUpperCase()}</text>`
+  +`<text class="dl-left" x="10" y="14" font-size="11" font-weight="700" letter-spacing="0.05em">OMEGA · ${here().name.toUpperCase()}</text>`
   +`<text class="dl-left" x="10" y="40" font-size="10" opacity="0.86">${scaleLabel}</text>`
   +(barWidth?`<path class="dl-bar" d="M58 36v5h${barWidth.toFixed(1)}v-5" fill="none" stroke="#eef4ff" stroke-width="1.2"/>`:'')
   +`<text class="dl-right" x="${bw-10}" y="40" font-size="10" opacity="0.86">Reference only</text></g>`;
@@ -1142,7 +1140,7 @@ const nameOf = (hit) => {
 
 // ---------- Actions: every button, key, link, voice or hand command calls these and nothing else ----------
 // The one way to change scale. Nothing of the old view carries over: the new one opens at its home. `zoom` first dives
-// at the chamber centre, so the jump from 10 m to 11 mm is seen as one.
+// at the chamber centre, so the jump from metres to a millimetre is seen as one.
 let pending = null;
 function setStage(id, o = {}) {
   closeInstall();
@@ -1184,7 +1182,7 @@ const stageOrder = DOCS.STAGES.map((x) => x.id).filter((id) => STAGE[id]);
 function renderStage() {
   const st = here();
   for (const b of $('stageBar').children) b.setAttribute('aria-pressed', String(b.dataset.stage === st.id));
-  $('badgeName').textContent = st.perUnit ? `${st.name} · ${st.size}${st.id === 'target' ? ' · drawn 1000× larger' : ''}` : `${st.name} · not to scale`;
+  $('badgeName').textContent = st.perUnit ? `${st.name} · ${st.size}${st.perUnit === .001 ? ' · drawn 1000× larger' : ''}` : `${st.name} · not to scale`;
   $('badgeNote').textContent = st.note;
   $('stageBadge').classList.toggle('scaled', !!st.perUnit);
   $('card').dataset.stage = st.id;
@@ -1646,22 +1644,21 @@ function renderList(){
  }
  if(!list.children.length)list.append(el('li','', 'No matching components.'));
 }
-// The 48 quads as they meet the chamber, from the published port directions: each a line from the wall to the centre
-// with its four beams as a square on the sphere. The rear half is faded.
+// The 60 beams from the port table, seen from the home direction: the soccer-ball net joins neighbouring ports. The rear
+// half is faded.
 function chamberDrawing(){
- const {right,up,dir}=basis(-68,16),R=100,rear=[],front=[];
- for(const [,,theta,phi] of window.NIF_PORTS.QUADS){
-  const v=new V3(...window.SphereShell.dir(theta,phi)),x=new V3(0,0,1).cross(v).normalize(),y=v.clone().cross(x);
-  const at=(r,a=0,b=0)=>{const p=v.clone().multiplyScalar(r).addScaledVector(x,a).addScaledVector(y,b);return p.dot(right).toFixed(1)+' '+(-p.dot(up)).toFixed(1)};
-  (v.dot(dir)<0?rear:front).push(`<path class="quad" d="M${at(R,-6,-6)}L${at(R,6,-6)}L${at(R,6,6)}L${at(R,-6,6)}Z"/><path class="beam" d="M${at(R)}L${at(9)}"/>`);
- }
- return `<g opacity=".34">${rear.join('')}</g><circle class="rim" r="${R}"/><circle class="core" r="4"/><g>${front.join('')}</g>`;
+ const {right,up,dir}=basis(HOME_AZ,16),R=88,P=window.OMEGA_PORTS,v=P.BEAMS.map(b=>new V3(...window.SphereShell.dir(b.theta,b.phi)));
+ const at=(q,r)=>(q.dot(right)*r).toFixed(1)+' '+(-q.dot(up)*r).toFixed(1),rear=[],front=[];
+ for(const [i,j] of P.EDGES){const m=v[i].clone().add(v[j]);(m.dot(dir)<0?rear:front).push(`<path class="net" d="M${at(v[i],R)}L${at(v[j],R)}"/>`)}
+ for(const q of v)(q.dot(dir)<0?rear:front).push(`<path class="beam" d="M${at(q,108)}L${at(q,14)}"/>`);
+ return `<g opacity=".3">${rear.join('')}</g><circle class="rim" r="${R}"/><circle class="core" r="9"/><g>${front.join('')}</g>`;
 }
 const chamberArt = chamberDrawing();
 function overview(){
  const box=$('inspBody'),there=state.stage==='target';
- box.innerHTML='<h2 tabindex="-1">NIF</h2><p class="machine-sub">National Ignition Facility<span class="maker">LLNL · Livermore, United States</span></p><details class="overview-info"><summary>About the machine</summary><p class="machine-intro">192 laser beams enter a 10 m aluminium sphere and heat the inside of a small metal can, the hohlraum. Its X-rays crush a fuel capsule about 2 mm across until hydrogen fuses. </p></details><a class="viewport-link"></a><svg class="chamber-art" viewBox="-112 -112 224 224" aria-hidden="true"></svg>';
- box.querySelector('.machine-intro').append(chip('S1'),chip('S2'),chip('S14'));
+ box.innerHTML='<h2 tabindex="-1"></h2><p class="machine-sub"><span class="maker"></span></p><details class="overview-info"><summary>About the machine</summary><p class="machine-intro"></p></details><a class="viewport-link"></a><svg class="chamber-art" viewBox="-112 -112 224 224" aria-hidden="true"></svg>';
+ box.querySelector('h2').textContent=PAGE.short;box.querySelector('.machine-sub').prepend(PAGE.name);box.querySelector('.maker').textContent=PAGE.maker;
+ box.querySelector('.machine-intro').append(PAGE.intro+' ',...PAGE.introRefs.map(chip));
  const link=box.querySelector('a.viewport-link');
  link.textContent=there?'Open the chamber':'Open the target';link.href='#stage='+(there?'chamber':'target');
  link.onclick=e=>{e.preventDefault();setStage(there?'chamber':'target',{zoom:true});collapsePanel()};
@@ -1710,16 +1707,16 @@ function showPane(tab){
  else if(tab==='part')box.replaceChildren(record);
  else if(tab==='chart'){box.replaceChildren();lawsonPane(box)}
  else{
-  box.innerHTML='<h2>Run guide</h2><p>Follow the light from the laser bays to the fuel. Each step opens its own view and scale.</p>';
+  box.innerHTML='<h2>Run guide</h2>';box.append(el('p','',PAGE.runLead));
   const open=(id)=>{if(iso.part)endInspect();setStage(id);select(null)};
-  for(const [name,desc,action] of [
-   ['1 · See the buildings','Two laser bays, 122 m long, stand beside the target bay. The layout is schematic.',()=>{open('facility');homeView()}],
-   ['2 · Follow one beam','One of 192 beams, from the oscillator through the amplifiers to the chamber. Not to scale.',()=>{open('path');homeView()}],
-   ['3 · Open the chamber','48 groups of four beams meet at the centre. The front of the wall is cut away.',()=>{open('chamber');hiddenParts.clear();setBeams(true);setMode('cut');homeView()}],
-   ['4 · Take the final optics apart','Crystals turn infrared light into ultraviolet light and a lens focuses it. The separation is illustrative.',()=>{inspect('foa');setApart(true)}],
-   ['5 · Open the target','The hohlraum is drawn 1000 times larger. The beams enter at both ends and heat the wall.',()=>{open('target');hiddenParts.clear();setBeams(true);setMode('cut');homeView()}],
-   ['6 · Take the capsule apart','Diamond layers surround a shell of frozen deuterium and tritium. The real layers are bonded.',()=>{inspect('capsule');setApart(true)}]
-  ]){const b=el('button','primary',name);b.onclick=()=>{action();collapsePanel()};box.append(b,el('p','',desc))}
+  // Each step names what it opens; the text and its sources live in data.js.
+  const run=st=>{
+   if(st.inspect){inspect(st.inspect,st.piece?piecesOf.get(st.inspect).find(pc=>pc.userData.label===st.piece):undefined);if(st.apart)setApart(true);return}
+   open(st.view);hiddenParts.clear();
+   if(STAGE[st.view].canCut)setMode(st.cut?'cut':'solid');
+   if(!st.explode)setBeams(true);if(st.select)select(st.select);homeView();
+  };
+  for(const [i,st] of PAGE.run.entries()){const b=el('button','primary',(i+1)+' · '+st.name),p=el('p','',st.text);refLinks(p,st.refs||[]);b.onclick=()=>{run(st);collapsePanel()};box.append(b,p)}
  }
  $('hint').textContent=iso.part?'Point at a sub-part to preview · click to keep its sheet · Esc steps back':'Drag to turn · right-drag to pan · scroll to zoom · double-click to inspect';
  $('roLine').textContent=iso.part?partById.get(iso.part).name:DOCS.PARTS.filter(p=>p.stage===state.stage).length+' components · '+here().pieces.length+' pieces in this view';
@@ -1742,7 +1739,7 @@ function openDialog(title,...content){
 }
 function reference(){
  const box=el('article');
- box.append(el('h1','','National Ignition Facility'),el('p','','Lawrence Livermore National Laboratory, United States. Reference only. Separation sequences are illustrative.'));
+ box.append(el('h1','',PAGE.name),el('p','',PAGE.owner+'. Reference only. Separation sequences are illustrative.'));
  for(const [head,text] of SCOPE)box.append(el('h3','',head),el('p','',text));
  const tables=(p)=>{const t=[specTable(p.specs||[])];for(const [k,rows] of Object.entries(p.pieces||{}))t.push(el('h4','',k),specTable(rows));return t};
  for(const st of DOCS.STAGES){
@@ -1776,7 +1773,7 @@ function initWorkspace(){
   b.title=`${st.name}: ${st.size}. ${st.note} (S for the next view)`;b.setAttribute('aria-label',`${st.name}, ${st.size}`);
   b.onclick=()=>setStage(id,{zoom:true});$('stageBar').append(b);
  }
- $('targetCall').onclick=()=>setStage('target',{zoom:true});
+ $('targetCall').onclick=()=>setStage('target',{zoom:true});$('callName').textContent=PAGE.callout;
  makeThumbnails();
  $('partTotal').textContent=DOCS.PARTS.length;
  $('compFilter').append(new Option('All groups',''),...DOCS.STAGES.map(st=>{const o=el('optgroup');o.label=st.name;o.append(...DOCS.GROUPS.filter(g=>g.stage===st.id).map(g=>new Option(g.name,g.id)));return o}));
@@ -1808,7 +1805,7 @@ function initWorkspace(){
  $('tsApart').onclick=()=>{
   const info=el('div');
   info.append(el('p','','Reference only. The order in which these parts separate is illustrative. No installation or handling procedure is given.'));
-  for(const id of ['foa','leh','hohlraum','capsule']){
+  for(const id of PAGE.apart){
    const p=partById.get(id),b=el('button','primary','Take apart: '+p.name),steps=el('ol');
    steps.append(...stepsOf(id).map(x=>el('li','',x.say)));
    b.onclick=()=>{$('dialog').close();inspect(id);setApart(true);collapsePanel()};
@@ -1817,7 +1814,7 @@ function initWorkspace(){
   openDialog('Separation reference',info);
  };
  $('tsDocs').onclick=()=>{
-  const doc='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NIF · Study reference</title><style>body{max-width:50em;margin:auto;padding:2em;font:16px/1.5 system-ui}td{padding:6px;border-bottom:1px solid #ccc}.chip{margin-left:1em;font-size:smaller;color:#356}h2,h3{break-after:avoid}tr{break-inside:avoid}</style>'+reference().outerHTML;
+  const doc='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OMEGA · Study reference</title><style>body{max-width:50em;margin:auto;padding:2em;font:16px/1.5 system-ui}td{padding:6px;border-bottom:1px solid #ccc}.chip{margin-left:1em;font-size:smaller;color:#356}h2,h3{break-after:avoid}tr{break-inside:avoid}</style>'+reference().outerHTML;
   const url=URL.createObjectURL(new Blob([doc],{type:'text/html'}));$('tsDocs').href=url;setTimeout(()=>URL.revokeObjectURL(url),20000);
  };
  for(const [id,panel] of [['bPanels','insp'],['bTopFold','top'],['openTop','top'],['openInsp','insp']])$(id).onclick=()=>fold(panel,!app.classList.contains('fold-'+panel));
@@ -2126,7 +2123,7 @@ function subPoint(sub){
   }
   return null;
 }
-// The target is an 11 mm speck in a 10 m chamber: a label at the centre says so and opens its own view.
+// The target is a speck in the chamber: a label at the centre says so and opens its own view.
 function hideCallout() { $('targetCall').hidden = true; $('callLine').setAttribute('visibility', 'hidden'); }
 function layoutCallout() {
   hideCallout();
@@ -2224,7 +2221,7 @@ function instTable(head, rows, cls = []) {
 function sheetHead(title, sub) {
   const h = el('header', 'is-head'), t = el('div'), h3 = el('h3', null, title);
   h3.tabIndex = -1;
-  t.append(el('p', 'is-kicker', 'NIF · Install reference'), h3);
+  t.append(el('p', 'is-kicker', 'OMEGA · Install reference'), h3);
   if (sub) t.append(el('p', 'is-sub', sub));
   const R = INST.RELEASE, dl = el('dl', 'is-block');
   for (const [k, v] of [['Status', R.status], ['Revision', R.rev], ['Date', R.date], ['Applies to', R.config]]) dl.append(el('dt', null, k), el('dd', k === 'Status' ? 'is-status' : null, v));
@@ -2333,7 +2330,7 @@ function downloadCsv() {
   if (!ids.length) { announce('Select at least one joint first.'); return; }
   const a = el('a');
   a.href = URL.createObjectURL(new Blob(['﻿', csvOf(ids)], { type: 'text/csv;charset=utf-8' }));
-  a.download = `nif-install-${slug(INST.RELEASE.rev)}.csv`;
+  a.download = `omega-install-${slug(INST.RELEASE.rev)}.csv`;
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   announce(`Downloaded the CSV for ${ids.length} joint${ids.length === 1 ? '' : 's'}.`);
