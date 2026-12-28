@@ -12,7 +12,16 @@
 
 ## Results on 28 December 2026
 
-RESULTS
+| Check | Result |
+| --- | --- |
+| Data, release mode | 9 sections, no warnings |
+| Geometry | 62 of 62 |
+| Sphere, Lawson lines | All passed |
+| Main suites | 245 of 245 |
+| Parity | 68 of 68 |
+| Mouse, keys and touch | 52 of 52 |
+| Offline copy | 95 of 95 |
+| Layout gate, four themes | 3792 of 3792 |
 
 ## Not tested
 
