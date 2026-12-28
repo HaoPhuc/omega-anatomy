@@ -12,7 +12,7 @@ if (A.toVerify) {
 
 // Home. At every scale the solid machine is inside the view; light runs out of it on purpose.
 await settle();
-const LIGHT = new Set(['beams', 'targetBeams']);
+const LIGHT = new Set(['beams', 'targetBeams', 'spot']);
 const partsOf = (stage) => D.PARTS.filter((p) => p.stage === stage).map((p) => p.id);
 for (const stage of A.stageOrder) {
   A.setStage(stage); await settle();
@@ -46,6 +46,7 @@ A.select('capsule'); await settle();
 ok(document.querySelector('#record h2')?.textContent.includes(D.PARTS.find((p) => p.id === 'capsule').name), 'select shows the part record');
 ok(/select=capsule/.test(location.hash), `select is in the address (${location.hash})`);
 // A value no source gives shows "Not published" and no number.
+A.select('frame'); await settle();
 const wait = [...document.querySelectorAll('#record td.num')].find((td) => td.querySelector('.chip.awaiting'));
 ok(wait && wait.textContent.trim() === 'Not published', `an awaiting row reads "Not published" (${wait ? wait.textContent.trim() : 'none'})`);
 

@@ -1,5 +1,5 @@
 // Transparent WebP renders for the hub. The page is changed in memory only. Usage: node hub/render.mjs [cutaway] [exploded] [target]
-// Needs Node 22+, Chrome and Python with Pillow. Approach copied from the hub's scripts/render-devices.mjs.
+// Needs Node 22+, Chrome and Python with Pillow.
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os';
 import { spawn, execFileSync } from 'node:child_process'; import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.join(here, '..');
@@ -23,7 +23,7 @@ const srv = http.createServer((q, r) => {
   r.end(rel === 'index.html' ? transparent(body.toString('utf8')) : body);
 });
 await new Promise((r) => srv.listen(0, '127.0.0.1', r));
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms)), prof = fs.mkdtempSync(path.join(os.tmpdir(), 'nif-hub-')), raw = fs.mkdtempSync(path.join(os.tmpdir(), 'nif-raw-'));
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms)), prof = fs.mkdtempSync(path.join(os.tmpdir(), 'omega-hub-')), raw = fs.mkdtempSync(path.join(os.tmpdir(), 'omega-raw-'));
 const chrome = spawn(CHROME, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${prof}`, '--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--hide-scrollbars', '--no-first-run', '--no-default-browser-check', 'about:blank'], { stdio: 'ignore' });
 let failed = 0;
 try {
@@ -43,7 +43,7 @@ try {
   const SHOTS = {
     cutaway: `A.setTheme('lab');A.setStage('chamber');A.setMode('cut');A.setBeams(true);A.homeView()`,
     exploded: `A.setTheme('lab');A.setStage('chamber');A.setMode('explode');A.homeView()`,
-    target: `A.setTheme('lab');A.setStage('target');A.setMode('cut');A.setBeams(true);A.homeView();await new Promise(r=>setTimeout(r,900));A.goal.zoom*=0.66;A.setBeams(false);A.setBeams(true)`
+    target: `A.setTheme('lab');A.setStage('target');A.setMode('cut');A.setBeams(true);A.homeView();await new Promise(r=>setTimeout(r,900));A.goal.zoom*=0.5;A.setBeams(false);A.setBeams(true)`
   };
   for (const [name, js] of Object.entries(SHOTS)) {
     if (!want(name)) continue; await run(js); await sleep(1200);
@@ -64,9 +64,9 @@ for f in sorted(os.listdir(raw)):
     c=im.crop(box); cw,ch=c.size
     if n=='cutaway':
         for s in (1800,900,240):
-            p=os.path.join(out,'hero-nif-cutaway%s.webp'%('' if s==1800 else '-%d'%s)); c.resize((s,round(ch*s/cw)),Image.LANCZOS).save(p,'WEBP',quality=86,method=6); print(p,s,'from',cw,os.path.getsize(p))
+            p=os.path.join(out,'hero-omega-cutaway%s.webp'%('' if s==1800 else '-%d'%s)); c.resize((s,round(ch*s/cw)),Image.LANCZOS).save(p,'WEBP',quality=86,method=6); print(p,s,'from',cw,os.path.getsize(p))
     k=min(980/cw,980/ch); c=c.resize((round(cw*k),round(ch*k)),Image.LANCZOS); sq=Image.new('RGBA',(1100,1100)); sq.paste(c,((1100-c.width)//2,(1100-c.height)//2))
-    p=os.path.join(out,'nif-%s.webp'%n); sq.save(p,'WEBP',quality=90,method=6); print(p,os.path.getsize(p))
+    p=os.path.join(out,'omega-%s.webp'%n); sq.save(p,'WEBP',quality=90,method=6); print(p,os.path.getsize(p))
 `, raw, here], { stdio: 'inherit' });
 } catch (e) { failed = 1; console.error(String(e.stack || e).slice(0, 1200)); }
 finally { chrome.kill(); srv.close(); await sleep(400); for (const d of [prof, raw]) try { fs.rmSync(d, { recursive: true, force: true }); } catch { /* Chrome may still hold a file */ } }

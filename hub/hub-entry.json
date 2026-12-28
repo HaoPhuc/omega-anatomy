@@ -1,0 +1,113 @@
+{
+  "families": {
+    "id": "omega",
+    "code": null,
+    "name": "Direct-drive laser fusion",
+    "deviceName": "OMEGA",
+    "topology": "icf",
+    "group": "pulsed",
+    "field": "beams",
+    "fieldTag": "No magnetic confinement · Direct drive",
+    "accent": "#ee2244",
+    "keyFigure": [
+      "60 beams",
+      "on a 0.94 mm capsule"
+    ],
+    "hero": "/heroes/hero-omega-cutaway.webp",
+    "heroSmall": "/heroes/hero-omega-cutaway-900.webp",
+    "heroThumb": "/heroes/hero-omega-cutaway-240.webp",
+    "heroAlt": "OMEGA target chamber opened to show violet laser beams from all sides meeting at the fuel capsule, inside a blue steel cage of tubes and I-beams",
+    "heroCaption": "OMEGA · Direct-drive laser fusion",
+    "status": "Local",
+    "live": false,
+    "external": true,
+    "href": null,
+    "actionLabel": "Open 3D study",
+    "summary": "60 laser beams hit the fuel capsule itself, evenly from all sides. The study shows every beam at its published angle around the 3.3 m chamber, one beam from the first pulse to the lens, the capsule drawn 1000 times larger, and a comparison with NIF at one scale.",
+    "lawson": {
+      "t": 4.6,
+      "n": 1.7e+21,
+      "year": "2022",
+      "source": "arXiv:2505.03834",
+      "pulsed": true
+    },
+    "aspect": 0.813,
+    "shortName": "OMEGA"
+  },
+  "devices": {
+    "id": "omega",
+    "name": "OMEGA",
+    "kind": "Direct-drive laser fusion",
+    "topology": "icf",
+    "sync": false,
+    "url": null,
+    "status": "local",
+    "description": "Anatomy of the 60-beam OMEGA laser at the Laboratory for Laser Energetics, University of Rochester, in four views: one beam from start to end, the target chamber, the fuel capsule, and direct against indirect drive. Every published value links to its source. Shapes of housings and supports are schematic. Reference only.",
+    "repo": null,
+    "thumb": "/heroes/hero-omega-cutaway-900.webp",
+    "thumbLabel": "OMEGA target chamber opened to show violet laser beams from all sides meeting at the fuel capsule, inside a blue steel cage of tubes and I-beams",
+    "views": {
+      "cutaway": {
+        "src": "/heroes/omega-cutaway.webp",
+        "label": "Cutaway",
+        "caption": "The 3.3 m chamber and its cage with the front opened. The violet beams are a false colour.",
+        "fit": "whole"
+      },
+      "exploded": {
+        "src": "/heroes/omega-exploded.webp",
+        "label": "Exploded",
+        "caption": "Chamber halves, final optics, mirrors and the two halves of the support cage moved apart.",
+        "fit": "whole"
+      },
+      "detail": {
+        "src": "/heroes/omega-target.webp",
+        "label": "Target",
+        "caption": "The 0.94 mm capsule, drawn 1000 times larger, with the beams drawn thin.",
+        "fit": "whole"
+      }
+    },
+    "specs": [
+      [
+        "Laser",
+        "60 beams · 30 kJ on target"
+      ],
+      [
+        "Chamber",
+        "3.3 m diameter · 92 ports"
+      ],
+      [
+        "Target",
+        "0.94 mm capsule, lit directly"
+      ],
+      [
+        "Triple product",
+        "1.7 × 10²¹ keV s m⁻³ (2022)"
+      ]
+    ],
+    "links": []
+  },
+  "accent": "#ee2244",
+  "keyFigure": [
+    "60 beams",
+    "on a 0.94 mm capsule"
+  ],
+  "lawson": {
+    "t": 4.6,
+    "n": 1.7e+21,
+    "year": "2022",
+    "source": "arXiv:2505.03834",
+    "pulsed": true
+  },
+  "sources": {
+    "Beams": "https://web.archive.org/web/20240418035348id_/https://www.lle.rochester.edu/media/omega_facility/nluf_users_guide.pdf",
+    "Energy on target": "https://web.archive.org/web/20231116225430id_/https://www.lle.rochester.edu/media/about/documents/UsersGuide/02_UsersGuide.pdf",
+    "Chamber": "https://web.archive.org/web/20231116225442id_/https://www.lle.rochester.edu/media/about/documents/UsersGuide/04_UsersGuide.pdf",
+    "Capsule": "https://www.osti.gov/servlets/purl/2372900",
+    "Triple product": "https://arxiv.org/abs/2505.03834"
+  },
+  "notes": {
+    "lawson": "Shot 104949, 14 July 2022, Table III of the paper: 4.6 keV, n tau 3.7e20 s per cubic metre, burn time 7e-11 s. It is the highest triple product among the OMEGA shots listed. The same quantity and edition as the NIF entry. Do not mix it with OMEGA values from the first edition, arXiv:2105.10954, which counts a third of the burn time for some shots.",
+    "capsule": "The 0.94 mm capsule is the example drawn in another paper. It is not tied to shot 104949.",
+    "accent": "A proposal. It differs from the sixteen hub accents and from the colours proposed by SPARC, DIII-D and Polaris on 28 December 2026. Smallest colour difference (CIEDE2000) 16.2, contrast on black 4.9 to 1."
+  }
+}
