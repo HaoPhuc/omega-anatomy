@@ -106,7 +106,7 @@
     "Triple product": "https://arxiv.org/abs/2505.03834"
   },
   "notes": {
-    "lawson": "Shot 104949, 14 July 2022, Table III of the paper: 4.6 keV, n tau 3.7e20 s per cubic metre, burn time 7e-11 s. It is the highest triple product among the OMEGA shots listed. The same quantity and edition as the NIF entry. Do not mix it with OMEGA values from the first edition, arXiv:2105.10954, which counts a third of the burn time for some shots.",
+    "lawson": "Shot 104949, 14 July 2022, Table III of the paper: 4.6 keV, n tau 3.7e20 s per cubic metre, burn time 7e-11 s. It is the highest triple product among the OMEGA shots listed. The same quantity and edition as the NIF entry. Do not mix it with OMEGA values from the authors’ 2022 paper, arXiv:2105.10954, which counts a third of the burn time for some shots.",
     "capsule": "The 0.94 mm capsule is the example drawn in another paper. It is not tied to shot 104949.",
     "accent": "A proposal. It differs from the sixteen hub accents and from the colours proposed by SPARC, DIII-D and Polaris on 28 December 2026. Smallest colour difference (CIEDE2000) 16.2, contrast on black 4.9 to 1."
   }

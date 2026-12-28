@@ -29,7 +29,7 @@ Every value on the page carries a source, or one of the tags Derived, Assumed or
 
 ## Lawson chart
 
-The chart uses shot 104949 of 14 July 2022: 4.6 keV and a triple product of 1.7 × 10²¹ keV s m⁻³, from Table III of [arXiv:2505.03834](https://arxiv.org/abs/2505.03834). OMEGA is a pulsed machine, so its time is the burn duration, 7 × 10⁻¹¹ s. The first edition of that paper (arXiv:2105.10954) counts a third of this time for some shots. Do not mix points from the two editions.
+The chart uses shot 104949 of 14 July 2022: 4.6 keV and a triple product of 1.7 × 10²¹ keV s m⁻³, from Table III of [arXiv:2505.03834](https://arxiv.org/abs/2505.03834). OMEGA is a pulsed machine, so its time is the burn duration, 7 × 10⁻¹¹ s. The authors' 2022 paper (arXiv:2105.10954) counts a third of this time for some shots. Do not mix points from the two papers.
 
 ## Run it
 

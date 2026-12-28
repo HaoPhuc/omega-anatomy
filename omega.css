@@ -69,6 +69,7 @@
  #toolbar .stage-btn .full,#toolbar .stage-btn small{display:none}
  #toolbar .stage-btn .short{display:block}
  .stage-badge{left:14px;max-width:calc(100% - 28px);display:flex;align-items:center;flex-wrap:wrap;gap:0 12px}
+ .blueprint .stage-badge{max-width:calc(100% - 68px)}
  .stage-badge b{margin:0}
  #toolbar #toolGroup #bExplode svg{display:none}
  #toolbar #toolGroup .tb,#toolbar #toolGroup #beamSwitch{padding-left:8px;padding-right:8px}
@@ -166,8 +167,8 @@ dialog header{display:flex;align-items:center;justify-content:space-between;font
 
 
 @media (max-width:350px){
- .workbench .top .brand h1{font-size:17px}
- .workbench .top .brand .brand-mark{width:26px}
+ .workbench .top .brand h1{font-size:15px}
+ .workbench .top .brand .brand-mark{width:22px}
  .workbench .top .brand{gap:4px}
 }
 #inspPanel .part-no{line-height:1.35}
@@ -338,3 +339,7 @@ dialog header{display:flex;align-items:center;justify-content:space-between;font
  #instDoc [data-joint] :is(th,td){padding-inline:3px}
  #install [data-joint] .await{padding-inline:3px}
 }
+/* OMEGA is a wide name: give the header the room of the download icon at the narrowest desktop size. */
+@media (min-width:961px) and (max-width:1020px){.top #tsDocs svg{display:none}}
+/* A gap between the scrolling list and the key figures, so a row that ends on the edge never touches the figures. */
+@media (min-width:961px){#inspPanel #keyFigs{margin-top:2px}}

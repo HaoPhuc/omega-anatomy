@@ -10,7 +10,7 @@
     // Rest radius of each optic, half diameter, thickness (S3) and radius after Take apart, in metres from the centre.
     optics: [
       ['Debris shield', 'glass', 1.722, 0.1485, 0.005, 1.80], ['Blast window', 'glass', 1.752, 0.1625, 0.0254, 1.95],
-      ['Focus lens', 'lens', 1.80, 0.155, 0.04, 2.13], ['Phase plate', 'crystal', 1.868, 0.155, 0.014, 2.30]
+      ['Focus lens', 'lens', 1.80, 0.1625, 0.022, 2.13], ['Phase plate', 'crystal', 1.868, 0.155, 0.014, 2.30]
     ],
     sleeve: { rIn: 0.166, rOut: 0.2, from: 1.707, len: 0.33, to: 2.42 },
     frame: { from: 2.2, to: 3.0, tube: 0.225, bore: 0.165, r0: 2.32, r1: 2.86, flange: 0.27 }, // outer ends S3
@@ -156,7 +156,7 @@
         add(fl, sleeve, 'steel', 'Outer sleeve', { ex: axis.clone().multiplyScalar(S.to - S.from) });
         for (const [sub, tone, r, hr, t, to] of D.optics) {
           let body = cyl(hr, hr, t, r - t / 2, 40);
-          if (tone === 'lens') body = new THREE.LatheGeometry([...seq(9, (i) => new THREE.Vector2(hr * i / 8, -t / 2)), ...seq(9, (i) => { const q = 1 - i / 8; return new THREE.Vector2(hr * q, t / 2 - 0.026 * q * q); })], 40).rotateX(Math.PI / 2).translate(0, 0, r);
+          if (tone === 'lens') body = new THREE.LatheGeometry([...seq(9, (i) => new THREE.Vector2(hr * i / 8, -t / 2)), ...seq(9, (i) => { const q = 1 - i / 8; return new THREE.Vector2(hr * q, t / 2 - 0.015 * q * q); })], 40).rotateX(Math.PI / 2).translate(0, 0, r);
           add(fl, body, tone, sub, { ex: axis.clone().multiplyScalar(to - r), mode: 'detail' });
         }
         const mi = piece('mirrors', label, g, { apart: v.clone().multiplyScalar(0.8).add(sideways), front: f });
@@ -270,10 +270,10 @@
         add(ho, arc(p, 0, 180), 'gold', sub, { ex, mode: 'back' }); add(ho, arc(p, 180, 180), 'gold', sub, { ex, mode: 'front' });
       }
       add(piece('cmpNifCapsule', 'NIF', Rr, { apart: V(6.2, 0, 0) }), new THREE.SphereGeometry(K.capsule, 48, 32).rotateX(Math.PI / 2), 'diamond', 'Capsule inside the can');
-      // One bar per quad: cone angles and counts published (S16, S17), positions round the axis evenly spread.
+      // One bar per quad: cone angles and counts published (S16, S17), positions round the axis evenly spread, turned so that none lines up with the capsule.
       const bars = [];
-      for (const s of [1, -1]) for (const [t, n, off] of [[23.5, 4, 0], [30, 4, 45], [44.5, 8, 11], [50, 8, 33.5]]) for (let i = 0; i < n; i++) {
-        const v = dirOf(t, off + i * 360 / n); v.z *= s; const len = Math.min((K.hohlR - wall - 0.03) / Math.sin(t * DEG)), hole = V(0, 0, s * hh);
+      for (const s of [1, -1]) for (const [t, n, off] of [[23.5, 4, 45], [30, 4, 22.5], [44.5, 8, 11], [50, 8, 33.5]]) for (let i = 0; i < n; i++) {
+        const v = dirOf(t, off + i * 360 / n); v.z *= s; const len = (K.hohlR - wall - 0.03) / Math.sin(t * DEG), hole = V(0, 0, s * hh);
         bars.push(rod(hole.clone().addScaledVector(v, -len), hole.clone().addScaledVector(v, 2.6), 0.08, 10));
       }
       add(piece('cmpNifBeams', 'NIF', Rr), merge(bars), 'uv', '48 quads on the wall');

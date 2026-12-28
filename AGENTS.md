@@ -21,7 +21,7 @@ Static three.js page, no build step. Keep it that way: relative links only, ever
 - Where sources disagree, list both. Never average.
 - A value read off a figure says so.
 - Name the period of a value when the machine changed: 1989 design, 1995 start, 2003 manual, 2014 guide.
-- Lawson values come from arXiv:2505.03834 only. Its first edition uses another definition of time for some shots.
+- Lawson values come from arXiv:2505.03834 only. The authors' 2022 paper, arXiv:2105.10954, uses another definition of time for some shots.
 - Joint hardware nobody published goes under `gaps` in `INSTALL`.
 - Do not add third-party photos, drawings or CAD. Do not add target design advice.
 

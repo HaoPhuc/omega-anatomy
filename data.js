@@ -14,7 +14,7 @@
     ['Beam angles', 'Three-dimension modeling of direct-drive cryogenic implosions on OMEGA', 'Igumenshchev and others', 'https://www.osti.gov/pages/servlets/purl/1255555', 'About 2016', 'Appendix B: directions of the 60 beams, without beam names.'],
     ['Capsule layers', 'Demonstration of hot-spot fuel gain exceeding unity in cryogenic direct-drive inertial confinement fusion implosions', 'Williams and others', OSTI + '2372900', '2024', 'Fig. 3b: layers of one example capsule. Table I and text: shot values, implosion speed, highest neutron yield.'],
     ['Shot 104949', 'Hydrodynamic scaling of direct-drive inertial confinement fusion yields burning plasma equivalent', 'Gopalaswamy and others', OSTI + '2372905', '2024', 'Table II: measured values of shot 104949. Text: stalk of about 15 µm, comparison of coupling with indirect drive.'],
-    ['Lawson chart', 'Continuing progress toward fusion energy breakeven and gain as measured against the Lawson criteria, arXiv:2505.03834', 'Wurzel and Hsu', 'https://arxiv.org/pdf/2505.03834', '2025-11-06', 'Table III: Lawson values of OMEGA and NIF shots. Page 2 defines the time used for inertial fusion.'],
+    ['Lawson chart', 'Continuing progress toward fusion energy breakeven and gain as measured against the Lawson criteria, arXiv:2505.03834', 'Wurzel and Hsu', 'https://arxiv.org/pdf/2505.03834', '2025-11-06', 'Lawson values: Table III for OMEGA, NIF and Z, and the magnetic tables for JET, TFTR and W7-X. Page 2 defines the time used for inertial fusion.'],
     ['Focal spot', 'Tripling the Yield in Direct-Drive Laser Fusion Via Predictive Statistical Modeling', 'Gopalaswamy and others', OSTI + '1493448', '2019', 'Methods: focal spot radius 415 µm, shaped pulse of 2 to 3 ns, peak power 20 to 30 TW.'],
     ['Cryogenic targets', 'Target Detection and Shroud Pull Sequencing for Cryogenic-Target Operations on the OMEGA System, LLE Review 81', 'LLE', WB + '2024id_/' + LLE + 'publications/lle_review/documents/v81/81_04Target4.pdf', '1999', 'Pages 21 to 25: moving cryostat, pylons, shrouds and the order of events. This is the 1999 design.'],
     ['NIF shot N221204', 'Achievement of Target Gain Larger than Unity in an Inertial Fusion Experiment, Phys. Rev. Lett. 132, 065102', 'Abu-Shawareb and others', 'https://doi.org/10.1103/PhysRevLett.132.065102', '2024-02', 'Hohlraum 6.4 mm wide and 11.24 mm tall, capsule 2.1 mm across, cone angles. Appendix A: entrance hole 3.1 mm.'],
@@ -22,18 +22,19 @@
     ['NIF quad counts', 'Target Experimental Area and Systems of the US National Ignition Facility, UCRL-JC-134007', 'Tobin and others, LLNL', OSTI + '756847', '1999-12-17', '8, 8, 16 and 16 groups of four beams in the four cones, top and bottom together.'],
     ['Direct-drive review', 'Direct-drive inertial confinement fusion: A review, Phys. Plasmas 22, 110501', 'Craxton and others', OSTI + '1227898', '2015', 'Section I defines direct drive. Section XIII describes cryogenic targets and the short exposure before the shot.'],
     ['NIF ignition page', 'Achieving Fusion Ignition', 'LLNL', 'https://lasers.llnl.gov/science/achieving-fusion-ignition', 'Undated web page', 'Indirect drive at NIF: up to 192 beams go into a hohlraum, whose X-rays compress the capsule.'],
-    ['2006 facility report', 'FY06 Laser Facility Report, LLE Review 108', 'LLE', WB + '2024id_/' + LLE + 'publications/lle_review/documents/v108/108_07FY06.pdf', '2006', 'TIM 2 moved from port H7 to H3. First cryogenic targets with tritium in February 2006.'],
-    ['Diagnostics page', 'Diagnostics', 'LLE', WB + '2024id_/https://www.lle.rochester.edu/diagnostics/', 'Undated web page', 'Six ten-inch manipulators on OMEGA.'],
+    ['2006 facility report', 'FY06 Laser Facility Report, LLE Review 108', 'LLE', WB + '2024id_/' + LLE + 'publications/lle_review/documents/v108/108_07FY06.pdf', '2006', 'Move of TIM 2 from port H7 to H3 planned for fiscal year 2007. First cryogenic targets with tritium in February 2006.'],
+    ['Diagnostics page', 'Diagnostics', 'LLE', WB + '2024id_/https://www.lle.rochester.edu/diagnostics/', 'Undated web page', 'What the ten-inch manipulators do.'],
     ['Energy coupling', 'Laser-direct-drive program: Promise, challenge, and path forward, Matter Radiat. Extremes 2, 37', 'Campbell and others', 'https://www.researching.cn/ArticlePdf/m00084/2017/2/2/2017-02-0037.pdf', '2017', 'Direct drive couples about five times more energy to the fuel than indirect drive for the same laser energy.'],
     ['56 Gbar shots', 'Demonstration of fuel hot-spot pressure in excess of 50 Gbar for direct-drive, layered deuterium-tritium implosions on OMEGA', 'Regan and others', OSTI + '1264250', '2016', 'Pressure of 56 ± 7 Gbar in shot 77066. Target position error 5 to 30 µm.'],
-    ['Users’ guide, targets', 'Omega Facility Users’ Guide, Chapter 6: Target Production', 'LLE', WB + '2024id_/' + LLE + 'about/documents/UsersGuide/06_UsersGuide.pdf', '2014-07', 'Page 6.1: room-temperature capsules hang on a 17 µm silicon carbide fibre.']
+    ['Users’ guide, targets', 'Omega Facility Users’ Guide, Chapter 6: Target Production', 'LLE', WB + '2024id_/' + LLE + 'about/documents/UsersGuide/06_UsersGuide.pdf', '2014-07', 'Page 6.1: room-temperature capsules hang on a 17 µm silicon carbide fibre.'],
+    ['Lawson chart, 2022', 'Progress toward fusion energy breakeven and gain as measured against the Lawson criterion, Phys. Plasmas 29, 062103, arXiv:2105.10954', 'Wurzel and Hsu', 'https://arxiv.org/pdf/2105.10954', '2022', 'Table VIII: OMEGA shots of 2013 and 2015, with a third of the burn time.']
   ].map(([short, title, who, url, date, gives], i) => ({ id: 'S' + (i + 1), short, title, who, url, date, gives, accessed: '2026-12-25' }));
 
   // Four drawings at four scales. Only one is on screen at a time. `perUnit` is metres per drawing unit; null means no scale.
   const STAGES = [
     { id: 'path', name: 'Beam path', size: 'Not to scale', perUnit: null, note: 'One of 60 beams, in the order the light meets each component. Beam widths keep their true proportions. Distances do not.' },
     { id: 'chamber', name: 'Chamber', size: '3.3 m across', perUnit: 1, note: 'The 60 beam directions, lens distance and mirror distance are published. Hardware shapes are schematic.' },
-    { id: 'target', name: 'Target', size: '0.94 mm across', perUnit: 0.001, note: 'Layer sizes are published for one example capsule. The beams are drawn thin so that the capsule stays visible.' },
+    { id: 'target', name: 'Target', size: '0.94 mm across', perUnit: 0.001, note: 'The light lands on the capsule itself, with no metal can around it. Layer sizes are published for one example. Beams are drawn thin.' },
     { id: 'compare', name: 'Direct or indirect', size: 'One scale', perUnit: 0.001, note: 'OMEGA direct drive on the left, NIF indirect drive on the right, at the same scale.' }
   ];
   const GROUPS = [
@@ -72,7 +73,7 @@
   sheet('rodAmps', '12 flashlamps', [['Number', '12, along the rod', 'S1'], ['Lamp size', null, u]], 'The lamps work like a camera flash.');
   sheet('rodAmps', 'Amplifier head', [['Shape drawn', 'Round case with two end rings', a]], 'The case holds the rod and the lamps.');
   part('filters', 'Spatial filters', 'laser', 6, 'Each filter focuses the beam through a pinhole. Rough edges in the light do not get through. The beam also comes out wider.', [
-    ['Number in OMEGA', '243', 'S3'], ['Tube', 'Evacuated stainless steel', 'S3'], ['Beam after stage D', '141 mm', 'S3'], ['Beam after stage E', '189 mm', 'S3'], ['Beam after stage F', '264 mm', 'S3']
+    ['Number in OMEGA', '243, relays included', 'S3'], ['Tube', 'Evacuated stainless steel', 'S3'], ['Beam after stage D', '141 mm', 'S3'], ['Beam after stage E', '189 mm', 'S3'], ['Beam after stage F', '264 mm', 'S3']
   ], 'The tubes are empty because the focused light would break down air.', { basis: 'spec', countNote: 'One filter drawn after each of the six stages.' });
   sheet('filters', 'Vacuum tube', [['Length, stage A to F', '5.6, 3.8, 6.0, 5.9, 7.5 and 10.2 m', 'S3'], ['Length drawn', 'Shortened', a]], 'The drawn taper shows where the light goes. Real tubes are cylinders of a few diameters.');
   sheet('filters', 'Lenses', [['Stage F focal lengths', '4.26 m in, 5.97 m out', 'S3'], ['Widening in stage F', '5970 ÷ 4264 = 1.4 times', d]], 'The ratio of the two focal lengths sets how much wider the beam becomes.');
@@ -93,11 +94,11 @@
   sheet('crystals', 'Polariser', [['Aperture', '28 cm', 'S3'], ['Thickness drawn', 'Schematic', a]], 'It cleans the polarisation of the light before the crystals.');
   sheet('crystals', 'Doubler crystal', [['Thickness', 'About 12.2 mm', 'S3'], ['Light out', '1054 ÷ 2 = 527 nm', d]], 'It turns part of the infrared light green.');
   sheet('crystals', 'Tripler crystal', [['Thickness', 'About 12.2 mm', 'S3'], ['Light out', '351 nm', 'S3']], 'It adds the green and the remaining infrared to make ultraviolet.');
-  sheet('crystals', 'Second tripler crystal', [['Thickness', 'About 10 mm', 'S3']], 'It was added to the original pair.');
+  sheet('crystals', 'Second tripler crystal', [['Thickness, text', '10 mm on average', 'S3'], ['Thickness, component table', '8 mm', 'S3']], 'It was added to the original pair.');
   part('wall', 'Shield wall', 'laser', 1, 'A concrete wall between the laser bay and the target bay stops radiation from the target. Each beam has its own hole.', [
-    ['Thickness', '76 cm', ['S1', 'S3']], ['Beam holes', '18 inches (46 cm)', ['S3', d]], ['Size drawn', 'One piece around one hole', a]
+    ['Thickness', '76 cm', 'S1'], ['Beam holes', '18 inches (46 cm)', ['S3', d]], ['Size drawn', 'One piece around one hole', a]
   ], '18 × 2.54 = 45.7 cm.', { basis: 'spec' });
-  sheet('wall', 'Concrete wall', [['Thickness', '76 cm', 'S3'], ['Drawn', 'Not to scale', a]], 'The wall is cut off on all sides in the drawing.');
+  sheet('wall', 'Concrete wall', [['Thickness', '76 cm', 'S1'], ['Drawn', 'Not to scale', a]], 'The wall is cut off on all sides in the drawing.');
   part('transport', 'Target bay optics', 'laser', 1, 'Two mirrors carry each beam from the wall to its place around the chamber. A crystal plate before them helps to smooth the light.', [
     ['Mirrors per beam', '2', 'S3'], ['Mirrors in total', '60 × 2 = 120', ['S3', d]], ['Path in air', '18 m', 'S1'], ['Angle at the mirrors', '45 to 60°', 'S3']
   ], 'All 60 beams travel nearly the same distance, so they arrive together.', { basis: 'spec' });
@@ -135,7 +136,7 @@
     ['Number', '60', 'S7'], ['Energy on target, 2014 guide', '30 kJ in 1 ns', 'S5'], ['Energy on target, 2003 manual', '31.2 kJ in 1 ns', 'S1'], ['Peak power, 2014 guide', '30 TW', 'S5'], ['Directions', 'Published angles in 8 rings', 'S9'],
     ['Beam names', 'Matched by fitting a port map to the angles', ['S3', d]], ['Balance between beams', 'Better than 4 % rms energy', 'S7']
   ], 'Every beam has a partner exactly opposite. The manual lists the 30 pairs, and the drawn directions agree with all of them.', { basis: 'spec' });
-  sheet('beams', 'Focused beam', [['Width at the lens', 'About 275 mm', 'S3'], ['Length to the target', '1.8 m', 'S3'], ['Focus drawn', 'About 1 mm', a]], 'Violet is a false colour. The light is invisible.');
+  sheet('beams', 'Focused beam', [['Width at the lens', 'About 275 mm', 'S3'], ['Length to the target', '1.8 m', 'S3'], ['Focus drawn', 'About 0.6 mm', a]], 'Violet is a false colour. The light is invisible.');
   sheet('beams', 'Beam before the lens', [['Width', 'About 275 mm', 'S3'], ['Side it arrives from', 'Drawing choice', a]], 'The beam turns at the target mirror and runs through a tube of the support structure.');
   part('flas', 'Final optics', 'entry', 60, 'One assembly per beam sits on the chamber. It shapes the spot, focuses the light and seals the vacuum.', [
     ['Lens focal length', '1.8 m', 'S3'], ['Lens aperture', '300 mm', 'S3'], ['f-number, optics chapter', 'f/6, about 6.7 for the beam', 'S3'], ['f-number, 2014 guide', 'f/6.7', 'S5'], ['Check', '1.8 ÷ 0.275 = 6.5', d]
@@ -143,7 +144,7 @@
   sheet('flas', 'Outer sleeve', [['Shape drawn', 'Plain tube with two flanges', a]], 'It stands in for the real housing, which has no public dimensions.');
   sheet('flas', 'Debris shield', [['Size', '297 mm across, 5 mm thick', 'S3'], ['Place', 'Vacuum side of the window', 'S3']], 'A cheap, replaceable plate that catches what flies off the target.');
   sheet('flas', 'Blast window', [['Size', '325 mm across, 25.4 mm thick', 'S3']], 'This is the vacuum window. Air is on the lens side.');
-  sheet('flas', 'Focus lens', [['Material', 'Fused silica, one piece', 'S3'], ['Clear aperture', '300 mm', 'S3'], ['Thickness drawn', '4 cm at the centre', a]], 'One surface is not spherical, so all rays meet at one point.');
+  sheet('flas', 'Focus lens', [['Material', 'Fused silica, one piece', 'S3'], ['Size', '325 mm across, 22 mm thick', 'S3'], ['Clear aperture', '300 mm', 'S3'], ['Curve drawn', 'One side flat, one side 15 mm deep', a]], 'One surface is not spherical, so all rays meet at one point.');
   sheet('flas', 'Phase plate', [['Size', '310 mm across, 14 mm thick', 'S3'], ['Material', 'Fused silica', 'S3'], ['Place', 'Just before the lens', 'S3']], 'A fine pattern in the glass spreads the focus into an even spot. It can be taken out.');
   part('mirrors', 'Target mirrors', 'entry', 60, 'The last mirror of each beam. It turns the light towards the chamber centre.', [
     ['Distance from the centre', '3.6 m', 'S3'], ['Angle of incidence', '45 to 60°', 'S3'], ['Angle drawn', '45° for all', a], ['Material', 'Pyrex glass', 'S3'], ['Positions of the end mirrors', null, u]
@@ -161,7 +162,7 @@
   sheet('legs', 'Box-beam leg', [['Section drawn', '44 × 24 cm', a], ['Height drawn', 'To a floor 5 m below the centre', a]], 'Only the number and type are published.');
 
   part('tims', 'Ten-inch manipulators', 'tools', 6, 'Six airlocks push instruments through a port to just beside the target, without opening the chamber. Their short name is TIM.', [
-    ['Number', '6', ['S1', 'S21']], ['Ports', 'Read off the port map', 'S3'], ['TIM 2', 'Moved from H7 to H3 in 2006', 'S20'], ['TIM 1', 'Drawn at P3. The map prints “TIM2” twice', a], ['Shape and size', null, u]
+    ['Number', '6', 'S1'], ['Task', 'Insert and position diagnostics', 'S21'], ['Ports', 'Read off the port map', 'S3'], ['TIM 2', 'Move from H7 to H3 planned for 2007', 'S20'], ['TIM 2 drawn', 'At H3', a], ['TIM 1', 'Drawn at P3. The map prints “TIM2” twice', a], ['Shape and size', null, u]
   ], 'X-ray cameras fit in any of the six. The set in use changes from shot to shot.', { countNote: 'Six are in use. Ports may have changed since these documents.' });
   sheet('tims', 'Housing', [['Diameter drawn', '34 cm', a]], 'The airlock stays closed while an instrument is loaded.');
   sheet('tims', 'Shuttle tube', [['Diameter drawn', '25 cm', a]], 'The name says ten inches, which is 25 cm.');
@@ -238,7 +239,7 @@
   part('cmpNifBeams', 'NIF beams', 'indirect', 1, 'NIF has 192 beams in groups of four. They enter through two holes, from above and below only.', [
     ['Beams', '48 × 4 = 192', ['S16', d]], ['Angles from the axis', '23.5, 30, 44.5 and 50°', 'S16'], ['Groups per cone', '8, 8, 16 and 16', 'S17'], ['Places around the axis', 'Evenly spread for the drawing', a]
   ], 'Each bar stands for four beams.', { basis: 'spec' });
-  sheet('cmpNifBeams', '48 quads on the wall', [['Number drawn', '48', 'S16'], ['Width drawn', '0.16 mm', a]], 'The bars end on the inner wall.');
+  sheet('cmpNifBeams', '48 quads on the wall', [['Number drawn', '48', 'S16'], ['Where they cross', 'In the middle of each hole', a], ['Width drawn', '0.16 mm', a]], 'The bars end on the inner wall.');
   part('cmpXrays', 'X-rays in the can', 'indirect', 1, 'The heated walls fill the can with X-rays. This is what pushes on the capsule at NIF.', [
     ['Scheme', 'Indirect drive', 'S19'], ['Shape drawn', 'Plain glow', a]
   ], 'Hohlraum targets are also made for OMEGA. This page shows its direct-drive shots.', { sources: ['S19', 'S24'] });
@@ -367,7 +368,7 @@
       ['How to compare. The word “time” means two things here. In a magnetic machine it is how long the plasma keeps its heat. At OMEGA it is how long the burn lasts: 7 × 10⁻¹¹ s for this shot. Read each point against the line of its own family.', ['S12']],
       ['Why such a short time can count. The fuel is extremely dense. 3.7 × 10²⁰ ÷ 7 × 10⁻¹¹ gives about 5.3 × 10³⁰ ions per cubic metre.', ['S12']],
       ['Far below ignition. The point lies well under the inertial line. OMEGA has about 30 kJ of laser energy, and NIF had about 2 MJ for its ignition shots.', ['S5', 'S15']],
-      ['Two editions differ. For OMEGA shots of 2013 and 2015 the first edition of this paper lists a triple product three times lower, because it counted a third of the burn time. All points here come from the newer edition.', ['S12']],
+      ['Two papers by the same authors differ. For OMEGA shots of 2013 and 2015 their 2022 paper lists a triple product three times lower, because it counted a third of the burn time. All points here come from the 2025 update.', ['S12', 'S25']],
       ['Which shot. 104949 has the highest triple product of the OMEGA shots in the table. Its fusion energy was about 2 % of the laser energy.', ['S12']]
     ]
   };
@@ -401,7 +402,7 @@
   const PAGE = {
     short: 'OMEGA', name: 'OMEGA laser', maker: 'Laboratory for Laser Energetics', owner: 'Laboratory for Laser Energetics, University of Rochester',
     intro: 'OMEGA compresses fusion fuel with 60 laser beams that hit the fuel capsule itself, evenly from all sides. This is direct drive. NIF’s main scheme heats a small metal can around the capsule instead. OMEGA fired its first shot with 60 beams in March 1995.', introRefs: ['S18', 'S19', 'S6'],
-    callout: 'Fuel capsule',
+    callout: 'Fuel capsule, lit directly',
     compare: [['direct', 'OMEGA · direct drive', 'Light hits the capsule'], ['indirect', 'NIF · indirect drive', 'Light hits a metal can']],
     runLead: 'One shot with a frozen target, from the first pulse to the burn. Every step opens the matching view.',
     run: [

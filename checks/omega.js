@@ -50,6 +50,9 @@ ok(!['rowExplore', 'navCluster', 'triad', 'stageBadge'].some((id) => tags.some((
 ok(Math.abs(height('cmpHohlraum') - 11.24) < 0.01 && Math.abs(height('cmpCapsule') - 0.9358) < 0.01, 'the can is 11.24 mm tall and the capsule 0.94 mm across');
 A.setMode('explode'); await settle(); ok($('cmpTags').hidden, 'the names leave in the exploded view'); A.setMode('cut'); await settle();
 
+// Choosing something inside the closed chamber opens it.
+for (const id of ['speck', 'cryostat', 'shroud']) { A.setStage('chamber'); A.setMode('solid'); await settle(); A.select(id); await settle(); ok(A.state.cut, `choosing ${id} opens the chamber`); A.select(null); }
+
 // The label at the chamber centre.
 A.setStage('chamber'); A.setMode('solid'); await settle();
 ok($('targetCall').hidden && $('cmpTags').hidden, 'a closed chamber shows no labels');

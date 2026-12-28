@@ -350,7 +350,7 @@ function checkData(subNames) {
     for (const t of l) if (!tagOk(t)) console.error(`Unknown tag "${t}" on ${where}`);
   }
   const cited = new Set([...allRows().flatMap((r) => (r[1] == null ? [] : tagList(r[1]))), ...DOCS.PARTS.flatMap((p) => p.sources || []),
-    ...[...DOCS.LAWSON.points, ...DOCS.LAWSON.curves].flatMap((x) => tagList(x.tag))]);
+    ...[...DOCS.LAWSON.points, ...DOCS.LAWSON.curves].flatMap((x) => tagList(x.tag)), ...DOCS.LAWSON.notes.flatMap((x) => x[1])]);
   for (const s of DOCS.SOURCES) {
     if (!cited.has(s.id) && !s.background) console.error(`Source ${s.id} is cited by nothing: cite it, or mark it background: true`);
     if (!s.who || !s.title) console.error(`Source ${s.id} needs who published it and a title`);
@@ -1030,7 +1030,7 @@ function placeCamera() {
   camera.updateProjectionMatrix();
   camera.updateMatrixWorld();
   // A line needs a depth step of about 2.5 pixels at this zoom: no lines across curved faces at home, small steps still
-  // drawn close up. Past 20 times the home zoom the thresholds shrink with the view, so an 11 mm target in a 10 m
+  // drawn close up. Past 20 times the home zoom the thresholds shrink with the view, so a 1 mm capsule in a 3.3 m
   // chamber is drawn like any other part.
   const u = post.uniforms, k = Math.min(here().S, halfH / 25);
   u.uScale.value = k; u.uRange.value = camera.far;
@@ -1201,7 +1201,7 @@ function select(id, pc = null) {
   if (id) goToStageOf(id);
   if(id){hiddenParts.delete(id);fold('insp',false)}
   if(BEAM_PARTS.has(id))setBeams(true);
-  if((BEAM_PARTS.has(id)||id==='target')&&(!state.cut||state.explode))setMode('cut',false); // inside the wall
+  if((BEAM_PARTS.has(id)||['speck','cryostat','shroud'].includes(id))&&(!state.cut||state.explode))setMode('cut',false); // inside the wall
   state.select = id; state.selPiece = pc;
   refreshLit(); renderList(); renderRecord();
   if(id){announce(partById.get(id).name+' selected');focusRecord()}
@@ -1776,7 +1776,8 @@ function initWorkspace(){
  toolSize.observe($('rowExplore'));toolSize.observe($('isobar'));
  for(const id of stageOrder){
   const st=STAGE[id],b=el('button','stage-btn');b.type='button';b.dataset.stage=id;
-  b.append(el('b','full',st.name),el('b','short',st.name.replace('Beam path','Path')),el('small','',st.size));
+  const narrowName={path:'Path',compare:'Compare'};
+  b.append(el('b','full',st.name),el('b','short',narrowName[st.id]||st.name),el('small','',st.size));
   b.title=`${st.name}: ${st.size}. ${st.note} (S for the next view)`;b.setAttribute('aria-label',`${st.name}, ${st.size}`);
   b.onclick=()=>setStage(id,{zoom:true});$('stageBar').append(b);
  }
@@ -2167,9 +2168,10 @@ function layoutCompare() {
   for (const t of box.children) {
     const b = new THREE.Box3(); for (const pc of here().pieces) if (partById.get(pc.userData.part).group === t.dataset.group) b.union(pc.userData.restBox);
     const c = b.getCenter(new V3()), at = toClient(new V3(c.x, c.y, b.max.z)), low = toClient(new V3(c.x, c.y, b.min.z)), w = t.offsetWidth, h = t.offsetHeight, x = clamp(at[0] - cr.left - w / 2, 8, W - 8 - w);
-    // Above the drawing, or below it where the controls are in the way.
+    // Above the drawing, below it where the controls are in the way, or else over the ends of its light.
+    const over = Math.min(at[1], low[1]) - cr.top - h - 6;
     t.style.visibility = 'hidden';
-    for (const y of [Math.min(at[1], low[1]) - cr.top - h - 6, Math.max(at[1], low[1]) - cr.top + 6]) {
+    for (const y of [over, Math.max(at[1], low[1]) - cr.top + 6, Math.max(over, ins.t), H - ins.b - h]) {
       const r = { left: cr.left + x, top: cr.top + y, right: cr.left + x + w, bottom: cr.top + y + h };
       if (y < ins.t || y + h > H - ins.b || blocks.some((k) => k.left < r.right + 4 && k.right > r.left - 4 && k.top < r.bottom + 4 && k.bottom > r.top - 4)) continue;
       t.style.left = x + 'px'; t.style.top = y + 'px'; t.style.visibility = 'visible'; break;

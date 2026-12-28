@@ -133,7 +133,7 @@ Consistency check (my arithmetic): <T> x n tau reproduces the listed n<T>tau wit
 | item | value | measures | source | fragment | status |
 |---|---|---|---|---|---|
 | TIMs | six on OMEGA (numbered 1-6) | re-entrant diagnostic shuttles | S12; S13 | "Six TIM's are deployed on OMEGA" | read |
-| TIM move | TIM 2 moved from port H7 to H3 in FY06 | port location | S10 | "relocation of TIM 2 from port H7" | read; 2006 state |
+| TIM move | Move of TIM 2 from port H7 to H3 planned for FY07 | port location | S10 | "relocation of TIM 2 from port H7" | read; 2006 state |
 | x-ray framing cameras | usable on all TIMs | gated x-ray imaging | S10 | "now available on all TIM's" | read |
 | Kirkpatrick-Baez | 16-channel KB, 6 um, 30 ps; also a KB framing camera | hot-spot x-ray images | S1 Fig. 2; S2 p. 10 | "16-channel Kirkpatrick-Baez microscope" | read |
 | other imagers | GMXI, single-line-of-sight time-resolved imager, spatially resolved Te (SRTe) | x-ray imaging | S2 p. 10; S3 p. 10 | "gated monochromatic x-ray imaging" | read |
