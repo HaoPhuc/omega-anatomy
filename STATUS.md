@@ -18,7 +18,7 @@
 | Geometry | 62 of 62 |
 | Sphere, Lawson lines | All passed |
 | Main suites | 245 of 245 |
-| Parity | 68 of 68 |
+| Parity | 76 of 76 |
 | Mouse, keys and touch | 52 of 52 |
 | Offline copy | 95 of 95 |
 | Layout gate, four themes | 3792 of 3792 |
