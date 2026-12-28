@@ -42,17 +42,17 @@ ok(A.state.hover?.part === 'capsule', `a pointer there hovers it (${A.state.hove
 canvasEl.dispatchEvent(new PointerEvent('pointerleave', { bubbles: true })); await frames(2);
 
 // Select writes the record and the address.
-A.select('hohlraum'); await settle();
-ok(document.querySelector('#record h2')?.textContent.includes(D.PARTS.find((p) => p.id === 'hohlraum').name), 'select shows the part record');
-ok(/select=hohlraum/.test(location.hash), `select is in the address (${location.hash})`);
+A.select('capsule'); await settle();
+ok(document.querySelector('#record h2')?.textContent.includes(D.PARTS.find((p) => p.id === 'capsule').name), 'select shows the part record');
+ok(/select=capsule/.test(location.hash), `select is in the address (${location.hash})`);
 // A value no source gives shows "Not published" and no number.
 const wait = [...document.querySelectorAll('#record td.num')].find((td) => td.querySelector('.chip.awaiting'));
 ok(wait && wait.textContent.trim() === 'Not published', `an awaiting row reads "Not published" (${wait ? wait.textContent.trim() : 'none'})`);
 
 // Inspect: the part alone, framed in the free rect below the bar, the rest a ghost.
-A.inspect('foa'); await settle();
-ok(A.iso.part === 'foa' && !document.getElementById('isobar').hidden, 'inspect opens the isolation bar');
-ok(inside(A.screenRectOf('foa'), freeRect()), `inspect frames every assembly ${fmt(A.screenRectOf('foa'))} in ${fmt(freeRect())}`);
+A.inspect('flas'); await settle();
+ok(A.iso.part === 'flas' && !document.getElementById('isobar').hidden, 'inspect opens the isolation bar');
+ok(inside(A.screenRectOf('flas'), freeRect()), `inspect frames every assembly ${fmt(A.screenRectOf('flas'))} in ${fmt(freeRect())}`);
 const readCanvas = () => {
   const cv = document.createElement('canvas'); cv.width = 160; cv.height = 100;
   const ctx = cv.getContext('2d'); ctx.drawImage(document.querySelector('canvas'), 0, 0, cv.width, cv.height);
@@ -69,16 +69,16 @@ A.setGhost(true); await settle();
 // Take apart: one piece at a time, the nearest; steps come from ORDER and carry its tag.
 A.setApart(true); await settle();
 ok(A.iso.apart && A.iso.focus, `take apart picks one piece (${A.iso.focus?.userData.label})`);
-const N = D.ORDER.foa.steps.length;
+const N = D.ORDER.flas.steps.length;
 A.setStep(2); await settle();
 const cap = document.getElementById('stepCap');
 ok(!cap.hidden && cap.textContent.startsWith(`Step 2 of ${N}`), `step caption reads "${cap.textContent.slice(0, 40)}"`);
 ok(/Assumed/.test(cap.textContent), 'an assumed order says so');
-A.keep('2 polarisation rotators'); await settle();
+A.keep('Phase plate'); await settle();
 const ln = document.getElementById('leader');
 ok(ln.getAttribute('visibility') === 'visible', 'a kept sheet gets one leader line once the view is still');
 const end = [+ln.getAttribute('x2'), +ln.getAttribute('y2')], hit = A.pickAt(end[0], end[1]);
-ok(hit && hit.sub === '2 polarisation rotators', `the leader ends on the sub-part itself (${hit ? hit.sub : 'nothing'})`);
+ok(hit && hit.sub === 'Phase plate', `the leader ends on the sub-part itself (${hit ? hit.sub : 'nothing'})`);
 // The record stays in the inspector. A kept sheet sits beside the part, on the diagram.
 const pr = document.getElementById('inspBody').getBoundingClientRect(), vis = { left: pr.left, right: pr.right, top: Math.max(pr.top, 0), bottom: Math.min(pr.bottom, innerHeight) };
 const h2 = document.querySelector('#record h2').getBoundingClientRect(), sh = document.querySelector('.sheet header').getBoundingClientRect();
@@ -90,10 +90,10 @@ ok(/Good to know/.test(rec), 'the record explains the part');
 
 // Links: the address holds the state; applying it again gives the same state.
 const link = location.hash;
-ok(/part=foa/.test(link) && /apart=1/.test(link) && /step=2/.test(link) && /sheets=2-polarisation-rotators/.test(link), `address carries part, apart, step, sheets (${link})`);
+ok(/part=flas/.test(link) && /apart=1/.test(link) && /step=2/.test(link) && /sheets=phase-plate/.test(link), `address carries part, apart, step, sheets (${link})`);
 A.endInspect(); await settle();
 A.applyLink(link); await settle();
-ok(A.iso.part === 'foa' && A.iso.apart && A.iso.step === 2 && A.iso.pins.includes('2 polarisation rotators'), 'the link restores the same state');
+ok(A.iso.part === 'flas' && A.iso.apart && A.iso.step === 2 && A.iso.pins.includes('Phase plate'), 'the link restores the same state');
 
 // Themes: all 4 MinimaK workbench themes are shipped and reachable by link.
 ok(A.shipped.length === 4 && A.shipped.join(',') === 'lab,greyscale,blueprint,dark', `4 shipped themes (${A.shipped.join(', ')})`);
@@ -106,15 +106,15 @@ for (const name of ['dark','lab','greyscale','blueprint']) {
   await settle();
   ok(document.activeElement.dataset.look===name && document.documentElement.dataset.theme===name && location.hash.includes('theme='+name), 'arrow key switches appearance to '+name);
   ok(JSON.stringify(A.goal)===initialCamera,name+' keeps the camera');
-  ok(A.iso.part==='foa' && A.iso.step===2 && A.iso.pins.includes('2 polarisation rotators'),name+' keeps the inspected part and its sheet');
+  ok(A.iso.part==='flas' && A.iso.step===2 && A.iso.pins.includes('Phase plate'),name+' keeps the inspected part and its sheet');
 }
 document.activeElement.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
 ok(document.getElementById('looks').hidden && document.activeElement===cube,'Escape closes appearance and returns focus');
 A.applyLink(location.hash.replace(/theme=\w+/, 'theme=drawing')); await settle();
 ok(document.documentElement.dataset.theme==='lab','legacy drawing links restore Colour');
 ok(localStorage.getItem('anatomy-theme') === 'lab', 'the selected theme is remembered');
-const beside=A.screenRectOf('foa');
+const beside=A.screenRectOf('flas');
 ok(inside(beside,freeRect(),2),'the open piece fits beside the kept sheet '+fmt(beside));
 document.getElementById('bSheets').click();await settle();
-ok(A.iso.pins.includes('2 polarisation rotators')&&document.getElementById('hud').hidden,'Sheets releases the drawing space and keeps the pin');
+ok(A.iso.pins.includes('Phase plate')&&document.getElementById('hud').hidden,'Sheets releases the drawing space and keeps the pin');
 return out;

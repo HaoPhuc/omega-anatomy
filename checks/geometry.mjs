@@ -8,7 +8,7 @@ const file = readdirSync(path.join(rootDir, 'vendor')).find((f) => /^three.*\.js
 let THREE = await import(pathToFileURL(path.join(rootDir, 'vendor', file)).href);
 THREE = THREE.Vector3 ? THREE : THREE.default?.Vector3 ? THREE.default : globalThis.THREE;
 for (const f of ['ports.js', 'sphere.js', 'data.js', 'machine.js']) require(path.join(rootDir, f));
-const DOCS = globalThis.MACHINE_DOCS, P = globalThis.NIF_PORTS;
+const DOCS = globalThis.MACHINE_DOCS, P = globalThis.OMEGA_PORTS;
 let bad = 0;
 const ok = (name, pass, note = '') => { if (!pass) bad++; console.log(`${pass ? 'PASS' : 'FAIL'}  ${name}${note ? ' · ' + note : ''}`); };
 const near = (a, b, tol) => Math.abs(a - b) <= tol;
@@ -29,8 +29,8 @@ ok('every piece has a part', built.pieces.every((p) => partOf[p.userData.part]))
 const drawn = new Set(all.map(([pc, m]) => pc.userData.part + '|' + m.userData.sub));
 const noSheet = [...drawn].filter((k) => !DOCS.SUBMAP[k]), noMesh = Object.keys(DOCS.SUBMAP).filter((k) => !drawn.has(k));
 ok('each sub-part has a sheet and each sheet a sub-part', !noSheet.length && !noMesh.length, [...noSheet, ...noMesh].join(', '));
-const count = { foa: 48, beams: 48, beamPorts: 72, diagPorts: 110, tarpos: 2, dims: 5, instruments: 8, alignment: 3, laserBays: 2, mirrors: 7, injection: 3, leh: 2, arms: 2, tent: 2, targetBeams: 2 };
-for (const [id, n] of Object.entries(count)) if (of(id).length !== n || partOf[id].count !== n) ok(`count of ${id}`, false, `${of(id).length} drawn, ${partOf[id].count} in data, ${n} expected`);
+const count = { beams: 60, flas: 60, mirrors: 60, beamPorts: 60, diagPorts: 32, tims: 6, legs: 6, instruments: 2, viewers: 2, splitters: 4, rodAmps: 4, filters: 6, diskAmps: 2, targetBeams: 6 };
+for (const [id, n] of Object.entries(count)) if (of(id).length !== n || (!partOf[id].countNote && partOf[id].count !== n)) ok(`count of ${id}`, false, `${of(id).length} drawn, ${partOf[id].count} in data, ${n} expected`);
 ok('piece counts match the data', DOCS.PARTS.every((p) => p.countNote || p.count === 1 || of(p.id).length === p.count));
 for (const p of DOCS.PARTS) if (p.pieces) ok(`piece facts of ${p.id}`, of(p.id).every((x) => p.pieces[x.userData.label]) && Object.keys(p.pieces).every((k) => of(p.id).some((x) => x.userData.label === k)));
 
@@ -68,46 +68,72 @@ const sub = (id, s) => of(id).flatMap(meshes).filter((m) => !s || m.userData.sub
 function radii(list) { let lo = Infinity, hi = 0; each(list, (q) => { const l = q.length(); lo = Math.min(lo, l); hi = Math.max(hi, l); }); return [lo, hi]; }
 function size(list) { const b = new THREE.Box3(); each(list, (q) => b.expandByPoint(q)); return b; }
 const R = (id, s, lo, hi, tol) => { const [a, b] = radii(sub(id, s)); ok(`${s}: ${lo} to ${hi}`, near(a, lo, tol) && near(b, hi, tol), `${a.toFixed(4)} to ${b.toFixed(4)}`); };
-R('shell', 'Aluminium shell', 5, 5.1, 0.003); R('shield', 'Borated concrete', 5.1, 5.5, 0.003);
-R('capsule', 'Fuel ice', 0.9855, 1.05, 1e-4); R('capsule', 'Inner diamond', 1.05, 1.0577, 1e-4); R('capsule', 'Tungsten-doped diamond', 1.0577, 1.0728, 1e-4); R('capsule', 'Outer diamond', 1.0728, 1.1354, 1e-4);
-const h = size(sub('hohlraum')), ts = size(sub('target'));
-ok('hohlraum 6.4 × 11.24 mm', near(h.max.x - h.min.x, 6.4, 0.02) && near(h.max.z - h.min.z, 11.24, 1e-3), `${(h.max.x - h.min.x).toFixed(3)} × ${(h.max.z - h.min.z).toFixed(3)}`);
-ok('true-size target is 1000 times smaller', near((h.max.z - h.min.z) / (ts.max.z - ts.min.z), 1000, 1));
-let hole = Infinity; each(sub('leh', 'Gold washer'), (q) => { hole = Math.min(hole, Math.hypot(q.x, q.y)); }); ok('entrance hole 3.1 mm', near(hole * 2, 3.1, 0.01));
+const DEG = Math.PI / 180, dir = (t, f) => new THREE.Vector3(Math.sin(t * DEG) * Math.cos(f * DEG), Math.sin(t * DEG) * Math.sin(f * DEG), Math.cos(t * DEG)), U = P.BEAMS.map((b) => dir(b.theta, b.phi)), ang = (a, b) => a.angleTo(b) / DEG;
+R('shell', 'Aluminium shell', 1.57, 1.65, 0.003);
+R('capsule', 'Fuel ice', 0.418, 0.4605, 1e-4); R('capsule', 'Plastic, deuterated', 0.4605, 0.4627, 1e-4); R('capsule', 'Plastic with silicon', 0.4627, 0.4679, 1e-4);
+const cap = radii(sub('capsule'))[1], speck = radii(sub('speck', 'Capsule at true size'))[1]; ok('true-size capsule is 1000 times smaller', near(cap / speck, 1000, 1), (cap / speck).toFixed(2));
+const h = size(sub('cmpHohlraum')); ok('NIF can 6.4 × 11.24 mm', near(h.max.x - h.min.x, 6.4, 0.02) && near(h.max.z - h.min.z, 11.24, 1e-3));
+let hole = Infinity; const cx = (h.max.x + h.min.x) / 2; each(sub('cmpHohlraum'), (q) => { hole = Math.min(hole, Math.hypot(q.x - cx, q.y)); }); ok('its entrance hole is 3.1 mm', near(hole * 2, 3.1, 0.01), (hole * 2).toFixed(3));
 
-// Directions: every beam ends where the published angles say.
-const dir = (t, f) => { const a = t * Math.PI / 180, b = f * Math.PI / 180; return new THREE.Vector3(Math.sin(a) * Math.cos(b), Math.sin(a) * Math.sin(b), Math.cos(a)); };
-let worst = 0, beams = 0;
-for (const [, q, , , list] of P.QUADS) {
-  const pc = of('beams').find((x) => x.userData.label === q), far = []; each(meshes(pc), (x) => { if (x.length() > 7) far.push(x.clone()); });
-  for (const [t, f] of list) { const d = dir(t, f).multiplyScalar(7.7), mine = far.filter((x) => x.distanceTo(d) < 0.3), c = mine.reduce((s, x) => s.add(x), new THREE.Vector3()).divideScalar(mine.length || 1); worst = Math.max(worst, mine.length ? c.angleTo(d) * 180 / Math.PI : 180); beams++; }
+// ---------- The published beam directions ----------
+ok('60 different beams, 6 clusters of 10', new Set(P.BEAMS.map((b) => b.name)).size === 60 && [1, 2, 3, 4, 5, 6].every((k) => P.BEAMS.filter((b) => b.cluster === k).length === 10));
+const rings = {}; for (const b of P.BEAMS) rings[b.theta] = (rings[b.theta] || 0) + 1; ok('rings of 5, 5, 10, 10 and the same below', Object.entries(rings).sort((x, y) => x[0] - y[0]).map((x) => x[1]).join() === '5,5,10,10,10,10,5,5', Object.keys(rings).sort((x, y) => x - y).join(' '));
+const by = new Map(P.BEAMS.map((b, i) => [b.name, i])), pairOff = Math.max(...P.BEAMS.map((b, i) => 180 - ang(U[i], U[by.get(b.opposite)]))); ok('30 pairs lie exactly opposite, as in the manual', pairOff < 0.01, `worst ${pairOff.toFixed(4)}°`);
+const turned = (v, a) => v.clone().applyAxisAngle(new THREE.Vector3(0, 0, 1), a * DEG), closest = (v) => Math.min(...U.map((u) => ang(u, v)));
+ok('a fifth of a turn gives the same pattern', Math.max(...U.map((v) => closest(turned(v, 72)))) < 0.01);
+ok('a tenth of a turn does not', Math.max(...U.map((v) => closest(turned(v, 36)))) > 5);
+const three = P.BEAMS.map((b, i) => U.map((u, j) => (j === i ? 999 : ang(U[i], u))).sort((x, y) => x - y).slice(0, 4)); ok('every beam has three neighbours, at 20.6°, 24.8° and 24.8°', three.every((t) => near(t[0], 20.61, 0.02) && near(t[1], 24.78, 0.02) && near(t[2], 24.78, 0.02) && t[3] > 30));
+const chord = (a) => Math.sin(a * DEG / 2); ok('stretch factor 1.2', near(chord(three[0][1]) / chord(three[0][0]), 1.2, 0.002), (chord(three[0][1]) / chord(three[0][0])).toFixed(4));
+const mean = U.reduce((s, v) => s.add(v), new THREE.Vector3()).length() / 60; ok('no side gets more light: the mean direction is zero', mean < 1e-4, mean.toExponential(1));
+const t2 = [0, 1, 2].map((i) => [0, 1, 2].map((j) => U.reduce((s, v) => s + v.getComponent(i) * v.getComponent(j), 0) / 60)), lean = Math.max(...t2.flatMap((r, i) => r.map((x, j) => Math.abs(x - (i === j ? 1 / 3 : 0))))); ok('nor does any axis: second moments are 1/3 within 1 %', lean < 0.01, lean.toExponential(1));
+let far = 0; for (let i = 0; i < 4000; i++) { const z = 1 - (i + 0.5) / 2000, r = Math.sqrt(1 - z * z), f = i * 2.399963; far = Math.max(far, closest(new THREE.Vector3(r * Math.cos(f), r * Math.sin(f), z))); } ok('no point on the capsule is further than 24° from a beam', far < 24, far.toFixed(1) + '°');
+ok('90 sides: 60 long and 30 short', P.EDGES.length === 90 && P.EDGES.filter(([i, j]) => ang(U[i], U[j]) < 22).length === 30);
+const around = P.DIAG.map((p) => U.filter((u) => ang(u, dir(p.theta, p.phi)) < 24).length); ok('12 ports inside five beams, 20 inside six', P.DIAG.every((p, i) => around[i] === (p.kind === 'P' ? 5 : 6)));
+
+// ---------- The drawing follows them ----------
+for (const id of ['beams', 'flas', 'beamPorts', 'mirrors']) { let w = 0; P.BEAMS.forEach((b, i) => { const pc = of(id).find((x) => x.userData.label === 'Beam ' + b.name); w = Math.max(w, pc ? ang(new THREE.Vector3(0, 0, 1).transformDirection(pc.matrixWorld), U[i]) : 180); }); ok(`${id} point along the published angles`, w < 1e-3); }
+const tips = of('beams').map((pc) => { let lo = 9; each(meshes(pc).filter((m) => m.userData.sub === 'Focused beam'), (q) => { lo = Math.min(lo, q.length()); }); return lo; }); ok('all 60 drawn beams meet at the centre', tips.length === 60 && Math.max(...tips) < 0.006, `within ${(Math.max(...tips) * 1000).toFixed(1)} mm`);
+const bars = sub('targetBeams'), dirs = []; for (const m of bars) { const p = m.geometry.attributes.position, n = p.count / (m.geometry.userData.count || Math.round(p.count / (bars[0].geometry.attributes.position.count / P.BEAMS.filter((b) => b.cluster === 1).length || 1))); for (let i = 0; i < p.count; i++) dirs.push(new THREE.Vector3().fromBufferAttribute(p, i)); void n; }
+ok('the target view shows a beam along each direction and nowhere else', U.every((u) => dirs.some((q) => ang(q, u) < 4.2)) && dirs.every((q) => closest(q) < 4.2));
+const lens = radii(sub('flas', 'Focus lens')), mir = size(sub('mirrors', 'Mirror')); ok('lenses at 1.8 m', near((lens[0] + lens[1]) / 2, 1.8, 0.03), lens.map((x) => x.toFixed(3)).join(' to ')); void mir;
+const optics = ['Phase plate', 'Focus lens', 'Blast window', 'Debris shield'], one = of('flas')[0], dist = optics.map((s) => { let a = 0, n = 0; each(meshes(one).filter((m) => m.userData.sub === s), (q) => { a += q.length(); n++; }); return a / n; }); ok('optics follow the published order towards the target', dist.every((x, i) => !i || x < dist[i - 1]), dist.map((x) => x.toFixed(3)).join(' > '));
+const thick = { 'Phase plate': 0.014, 'Blast window': 0.0254, 'Debris shield': 0.005 }; ok('optic thicknesses', Object.entries(thick).every(([s, t]) => { const gg = meshes(one).find((m) => m.userData.sub === s).geometry; gg.computeBoundingBox(); return near(gg.boundingBox.max.z - gg.boundingBox.min.z, t, 1e-6); }));
+const lamp = (label) => meshes(of('diskAmps').find((p) => p.userData.label.startsWith(label))); ok('4 disks each, 12 and 80 lamps', ['Stage E', 'Stage F'].every((s) => lamp(s).find((m) => m.userData.sub === '4 glass disks').count === 4) && lamp('Stage E').find((m) => m.userData.sub === 'Flashlamps').count === 12 && lamp('Stage F').find((m) => m.userData.sub === 'Flashlamps').count === 80);
+
+// ---------- Nothing stands in the light and nothing overlaps ----------
+// Every vertex and triangle centre of a solid must keep out of all 60 light cones (inside the lens) and tubes (beyond it).
+const D = globalThis.MachineGeometry.D, rayR = (z) => (z < D.lens ? D.beam * z / D.lens : D.beam);
+const UF = Float64Array.from(U.flatMap((v) => [v.x, v.y, v.z])), MIX = [[1, 0, 0], [0, 1, 0], [0, 0, 1], [1 / 3, 1 / 3, 1 / 3], [0.5, 0.5, 0], [0, 0.5, 0.5], [0.5, 0, 0.5]];
+function clash(id, s, skipOwn) {
+  let worst = Infinity, at = 0, name = ''; const a = new THREE.Vector3(), b = a.clone(), c = a.clone(), N = new THREE.Matrix4();
+  for (const pc of of(id)) for (const m of meshes(pc)) {
+    const own = P.BEAMS.findIndex((b) => 'Beam ' + b.name === pc.userData.label);
+    if (s && m.userData.sub !== s) continue; const p = m.geometry.attributes.position, ix = m.geometry.index?.array, n = ix ? ix.length : p.count;
+    for (let k = 0; k < (m.isInstancedMesh ? m.count : 1); k++) {
+      if (m.isInstancedMesh) { m.getMatrixAt(k, N); N.premultiply(m.matrixWorld); } else N.copy(m.matrixWorld);
+      for (let i = 0; i < n; i += 3) {
+        const o = ix ? [ix[i], ix[i + 1], ix[i + 2]] : [i, i + 1, i + 2];
+        a.fromBufferAttribute(p, o[0]).applyMatrix4(N); b.fromBufferAttribute(p, o[1]).applyMatrix4(N); c.fromBufferAttribute(p, o[2]).applyMatrix4(N);
+        for (const [x, y, z3] of MIX) {
+          const X = a.x * x + b.x * y + c.x * z3, Y = a.y * x + b.y * y + c.y * z3, Z = a.z * x + b.z * y + c.z * z3, l = X * X + Y * Y + Z * Z;
+          for (let j = 0; j < 60; j++) {
+            const z = X * UF[3 * j] + Y * UF[3 * j + 1] + Z * UF[3 * j + 2]; if (z < 0.02 || z > 3.35 || (skipOwn && j === own)) continue;
+            const gap = Math.sqrt(Math.max(0, l - z * z)) - rayR(z); if (gap < worst) { worst = gap; at = j; name = pc.userData.label; }
+          }
+        }
+      }
+    }
+  }
+  const where = name + ' / beam ' + P.BEAMS[at].name;
+  return [worst, where];
 }
-ok('192 beams at the published angles', beams === 192 && worst < 0.02, `${beams}, worst ${worst.toFixed(4)}°`);
-for (const [id, rows] of [['beamPorts', [...P.QUADS.map(([n, , t, f]) => ['Port ' + n, t, f]), ...P.DIRECT.map(([n, t, f]) => ['Port ' + n, t, f])]], ['foa', P.QUADS.map(([, q, t, f]) => [q, t, f])]]) {
-  let w = 0; for (const [label, t, f] of rows) { const pc = of(id).find((x) => x.userData.label === label); w = Math.max(w, pc ? new THREE.Vector3(0, 0, 1).transformDirection(pc.matrixWorld).angleTo(dir(t, f)) * 180 / Math.PI : 180); }
-  ok(`${id} point along the published angles`, w < 1e-3, `worst ${w.toExponential(1)}°`);
-}
-// The laser needs a free way through each port and past each optic.
-let widest = 0; for (const pc of of('beams')) { const inv = pc.matrixWorld.clone().invert(); each(meshes(pc), (q) => { if (q.length() > 7) { const r = q.clone().applyMatrix4(inv); widest = Math.max(widest, Math.hypot(r.x, r.y) / r.z * 5.0); } }); }
-ok('beams clear the drawn beam port', widest < 0.55, `${widest.toFixed(3)} m of 0.55 m`);
-const order = ['4 vacuum windows', '2 polarisation rotators', '4 doubler crystals', '4 phase plates', '4 tripler crystals', '4 focus lenses', '4 main debris shields', '4 disposable shields'];
-const one = of('foa')[0], mean = order.map((s) => { let a = 0, n = 0; each(meshes(one).filter((m) => m.userData.sub === s), (q) => { a += q.length(); n++; }); return a / n; });
-ok('optics follow the published order towards the target', mean.every((x, i) => !i || x < mean[i - 1]), mean.map((x) => x.toFixed(2)).join(' > '));
-const thick = { '4 vacuum windows': 0.043, '4 doubler crystals': 0.011, '4 tripler crystals': 0.009, '4 main debris shields': 0.01, '4 focus lenses': 0.045 };
-ok('optic thicknesses', Object.entries(thick).every(([s, t]) => { const g = meshes(one).find((m) => m.userData.sub === s).geometry; g.computeBoundingBox(); return near(g.boundingBox.max.z - g.boundingBox.min.z, t, 1e-6); }));
-// Everything of the chamber view stays out of the inside sphere unless it reaches in on purpose.
-for (const id of ['foa', 'beamPorts', 'diagPorts', 'instruments']) { const [lo] = radii(sub(id)); ok(`${id} stay outside the vacuum sphere`, lo >= 5, lo.toFixed(3)); }
-let slabs = 0; for (const id of ['mainAmp', 'powerAmp']) slabs += sub(id, 'Glass slabs')[0].count; ok('11 + 5 slabs', slabs === 16);
-// Beam path: each flat mirror sends the drawn beam from the way it comes to the way it leaves.
-const turns = { LM3: [[0, 0, 1], [1, 0, 0]], LM4: [[1, 0, 0], [0, 0, 1]], LM5: [[0, 0, 1], [1, 0, 0]], LM7: [[1, 0, 0], [0, 0, -1]], LM8: [[0, 0, -1], [-1, 0, 0]], Polariser: [[1, 0, 0], [0, 0, 1]] };
-const wrong = Object.entries(turns).filter(([n, [i, o]]) => {
-  const m = n === 'Polariser' ? sub('pockels', 'Polariser')[0] : meshes(of('mirrors').find((x) => x.userData.label.startsWith(n)))[0];
-  const want = new THREE.Vector3(...o).sub(new THREE.Vector3(...i)).normalize(), p = m.geometry.attributes.position, nn = m.geometry.attributes.normal, w = new THREE.Vector3(), areas = new Map(), ix = m.geometry.index.array, a = w.clone(), b = w.clone();
-  for (let k = 0; k < ix.length; k += 3) { w.fromBufferAttribute(p, ix[k]); a.fromBufferAttribute(p, ix[k + 1]).sub(w); b.fromBufferAttribute(p, ix[k + 2]).sub(w); const c = a.cross(b), key = c.clone().normalize().toArray().map((x) => x.toFixed(3)).join(); areas.set(key, (areas.get(key) || 0) + c.length()); }
-  const best = [...areas].sort((x, y) => y[1] - x[1])[0][0].split(',').map(Number); return Math.abs(new THREE.Vector3(...best).dot(want)) < 0.999;
-}).map(([n]) => n);
-ok('mirrors and polariser face the right way', !wrong.length, wrong.join());
-const amp = size(sub('powerAmp')), lm3 = size(meshes(of('mirrors').find((x) => x.userData.label === 'LM3')));
-ok('power amplifier stands clear of LM3 and its beam', amp.min.x > Math.max(lm3.max.x, -2.4 + 0.45), `${amp.min.x.toFixed(2)} against ${Math.max(lm3.max.x, -1.95).toFixed(2)}`);
-const tm = size(sub('tmp')); ok('thermal package is longer than the hohlraum', tm.max.z - tm.min.z > 11.24, (tm.max.z - tm.min.z).toFixed(2));
+for (const [id, s, own] of [['shell'], ['beamPorts'], ['diagPorts'], ['frame'], ['legs'], ['tims'], ['instruments'], ['viewers'], ['tps'], ['cryostat'], ['shroud'], ['flas', 'Outer sleeve'], ['flas', 'Phase plate', true], ['mirrors', null, true]]) { const [gap, where] = clash(id, s, own); ok(`${id}${s ? ' (' + s.toLowerCase() + ')' : ''} keeps clear of the light`, gap > 0, `${(gap * 1000).toFixed(0)} mm at ${where}`); }
+// Neighbouring optics, port tubes and instruments: axes far enough apart at the radius where each is widest.
+const sepAt = (r) => 2 * r * Math.sin(20.61 * DEG / 2); ok('final optics of neighbours do not touch', sepAt(D.sleeve.from) > 2 * (D.sleeve.rOut + 0.025), `${sepAt(D.sleeve.from).toFixed(3)} m between axes`);
+ok('mirrors of neighbours do not touch', sepAt(D.mirror.r) > 2 * D.mirror.a, `${sepAt(D.mirror.r).toFixed(2)} m between centres`);
+const boxes = of('mirrors').map((pc) => { const pts = []; each(meshes(pc), (q) => pts.push(q.clone())); return pts; }); let nearest = Infinity; for (let i = 0; i < 60; i++) for (let j = 0; j < i; j++) if (ang(U[i], U[j]) < 45) for (let a = 0; a < boxes[i].length; a += 7) for (let b = 0; b < boxes[j].length; b += 7) nearest = Math.min(nearest, boxes[i][a].distanceTo(boxes[j][b])); ok('nor do their mounts', nearest > 0.05, `${nearest.toFixed(2)} m`);
+const heads = { P: D.port.P + 0.07, H: D.port.H + 0.075 }; ok('port flanges leave room for the final optics', P.DIAG.every((p) => U.every((u) => 2 * D.port.diagEnd * Math.sin(ang(u, dir(p.theta, p.phi)) * DEG / 2) > heads[p.kind] + D.sleeve.rOut + 0.025)), Math.min(...P.DIAG.map((p) => Math.min(...U.map((u) => 2 * D.port.diagEnd * Math.sin(ang(u, dir(p.theta, p.phi)) * DEG / 2))) - heads[p.kind] - D.sleeve.rOut - 0.025)).toFixed(3) + ' m');
+const low = size(sub('cryostat')), lg = size(sub('legs')); ok('legs and pylon stand on one floor', near(low.min.z, D.floor, 0.001) && near(lg.min.z, D.floor, 0.02), `${low.min.z.toFixed(2)}, ${lg.min.z.toFixed(2)}`);
+const w = size(sub('cmpBeams')), n = size(sub('cmpHohlraum')); ok('the two halves of the comparison stand apart', w.max.x < n.min.x - 0.5);
+const chamberSign = size(sub('pathEnd', 'Chamber symbol')), dr = size(sub('driver')); ok('the driver stands clear of the chamber symbol', chamberSign.max.z < dr.min.z || chamberSign.max.x < dr.min.x, `${chamberSign.max.z.toFixed(2)} under ${dr.min.z.toFixed(2)}`);
 console.log(`\n${bad ? bad + ' FAILED' : 'All geometry checks passed'}`); process.exit(bad ? 1 : 0);

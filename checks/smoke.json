@@ -55,7 +55,7 @@
           "js": "return (!__app.iso.focus && __app.iso.part ? 'PASS' : 'FAIL') + ' Esc 3 shows every piece again'"
         },
         {
-          "js": "return (__app.iso.pins.includes('2 polarisation rotators') ? 'PASS' : 'FAIL') + ' Esc never closes a kept sheet'"
+          "js": "return (__app.iso.pins.includes('Phase plate') ? 'PASS' : 'FAIL') + ' Esc never closes a kept sheet'"
         },
         {
           "keys": [
@@ -63,7 +63,7 @@
           ]
         },
         {
-          "js": "return (!__app.iso.part && __app.state.select === 'foa' ? 'PASS' : 'FAIL') + ' Esc 4 leaves inspect, part still selected'"
+          "js": "return (!__app.iso.part && __app.state.select === 'flas' ? 'PASS' : 'FAIL') + ' Esc 4 leaves inspect, part still selected'"
         },
         {
           "keys": [
@@ -109,7 +109,7 @@
       "dpr": 2,
       "mobile": true,
       "reduced": true,
-      "hash": "#part=foa",
+      "hash": "#part=flas",
       "steps": [
         {
           "jsFile": [
@@ -159,15 +159,15 @@
       "h": 800,
       "steps": [
         {
-          "js": "__app.inspect('foa'); const t0 = performance.now(); let n = 0, worst = 0, last = t0; while (performance.now() - t0 < 1500) { await new Promise(r => requestAnimationFrame(r)); const t = performance.now(); worst = Math.max(worst, t - last); last = t; n++; } const fps = n / 1.5; return [(__app.iso.part === 'foa' ? 'PASS' : 'FAIL') + ' inspect with motion on', (fps >= 30 ? 'PASS' : 'WARN') + ` ${fps.toFixed(0)} fps during the glide, worst frame ${worst.toFixed(0)} ms`];"
+          "js": "__app.inspect('flas'); const t0 = performance.now(); let n = 0, worst = 0, last = t0; while (performance.now() - t0 < 1500) { await new Promise(r => requestAnimationFrame(r)); const t = performance.now(); worst = Math.max(worst, t - last); last = t; n++; } const fps = n / 1.5; return [(__app.iso.part === 'flas' ? 'PASS' : 'FAIL') + ' inspect with motion on', (fps >= 30 ? 'PASS' : 'WARN') + ` ${fps.toFixed(0)} fps during the glide, worst frame ${worst.toFixed(0)} ms`];"
         },
         {
-          "shot": "motion-foa"
+          "shot": "motion-optics"
         }
       ]
     },
     {
-      "name": "NIF",
+      "name": "OMEGA",
       "w": 1366,
       "h": 768,
       "reduced": true,
@@ -175,11 +175,11 @@
         {
           "jsFile": [
             "common.js",
-            "nif.js"
+            "omega.js"
           ]
         },
         {
-          "shot": "nif-optics"
+          "shot": "omega-optics"
         }
       ]
     },

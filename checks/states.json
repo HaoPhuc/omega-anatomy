@@ -1,0 +1,1 @@
+{"home":"","cut":"A.setMode('cut')","target":"A.setStage('target')","compare":"A.setStage('compare')","path":"A.setStage('path')","inspect":"A.inspect('flas')","apart":"A.setApart(true)","sheets":"A.keep('Focus lens')","chart":"A.endInspect();document.getElementById('tChart').click()"}

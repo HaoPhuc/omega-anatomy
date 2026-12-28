@@ -1,9 +1,9 @@
-// light.js: the beams are a switch in the chamber and target views, and look like violet light in every theme.
+// light.js: the beams are a switch in the chamber, target and comparison views, and look like violet light in every theme.
 const lit = (id) => A.piecesOf.get(id).some((pc) => pc.userData.meshes.some((m) => m.visible));
 const sw = document.getElementById('beamSwitch');
 const press = (key) => document.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
 await settle();
-for (const [stage, id] of [['chamber', 'beams'], ['target', 'targetBeams']]) {
+for (const [stage, id] of [['chamber', 'beams'], ['target', 'targetBeams'], ['compare', 'cmpBeams']]) {
   A.setStage(stage); A.setMode('cut'); await settle();
   ok(!sw.hidden && sw.getAttribute('aria-checked') === 'true' && lit(id), `${stage}: beams are on in the cutaway`);
   sw.click(); await settle();

@@ -41,11 +41,11 @@ click('bHome');click('bPanels');await settle();
 ok(!by('openInsp').hidden,'inspector can be folded and reopened');
 click('openInsp');click('tsApart');
 ok(by('dialog').open && by('contents').textContent.includes('illustrative'),'Take apart opens the separation reference');
-click('closeDialog');click('tRun');by('inspBody').querySelectorAll('button.primary')[5].click();await settle();
-ok(A.state.stage==='target' && A.iso.part==='capsule' && A.iso.apart && by('record').isConnected,'the run guide reaches the capsule taken apart');
+click('closeDialog');click('tRun');by('inspBody').querySelectorAll('button.primary')[8].click();await settle();
+ok(A.state.stage==='target' && A.iso.part==='capsule' && by('record').isConnected,'the run guide ends at the capsule');
 A.endInspect();A.select(null);click('tRun');
-const stages=[];for(const i of [0,1,2,4]){click('tRun');by('inspBody').querySelectorAll('button.primary')[i].click();await settle();stages.push(A.state.stage+(A.state.cut?'+cut':''))}
-ok(stages.join()==='facility,path,chamber+cut,target+cut','its steps walk through the scales: '+stages.join(', '));
+const stages=[];for(const i of [0,3,6,7]){click('tRun');by('inspBody').querySelectorAll('button.primary')[i].click();await settle();stages.push(A.state.stage+(A.state.cut?'+cut':''))}
+ok(stages.join()==='path,chamber+cut,target+cut,compare+cut','its steps walk through the scales: '+stages.join(', '));
 const ask=async t=>{click('bVoice');const i=by('contents').querySelector('input');i.value=t;i.form?i.form.requestSubmit():i.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));await settle()};
 await ask('beam path');ok(A.state.stage==='path','a typed command opens a scale by name');if(by('dialog').open)click('closeDialog');
 await ask('inspect fuel capsule');ok(A.iso.part==='capsule','a typed command inspects a part');if(by('dialog').open)click('closeDialog');

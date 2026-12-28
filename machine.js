@@ -187,7 +187,7 @@
         }
       }
       for (let k = 0; k < 6; k++) {
-        const f = 22 + 60 * k, u = V(Math.cos(f * DEG), Math.sin(f * DEG), 0), w = V(-u.y, u.x, 0), top = u.clone().multiplyScalar(1.72).setZ(-2.28), foot = u.clone().multiplyScalar(2.75).setZ(D.floor + 0.04), ax = top.clone().sub(foot), len = ax.length(); ax.normalize();
+        const f = 24 + 60 * k, u = V(Math.cos(f * DEG), Math.sin(f * DEG), 0), w = V(-u.y, u.x, 0), top = u.clone().multiplyScalar(1.62).setZ(-2.28), foot = u.clone().multiplyScalar(2.55).setZ(D.floor + 0.04), ax = top.clone().sub(foot), len = ax.length(); ax.normalize();
         const leg = plate(0.44, 0.24, len, [[0, 0, 0.38, 0.18]]).applyMatrix4(at3(w, ax.clone().cross(w), ax, foot));
         add(piece('legs', `Leg at ${f}°`, still(), { apart: V(0, 0, -1.6).addScaledVector(u, 1.1) }), merge([leg, box(0.62, 0.62, 0.04).rotateZ(f * DEG).translate(foot.x, foot.y, D.floor + 0.02)]), 'frame', 'Box-beam leg');
       }

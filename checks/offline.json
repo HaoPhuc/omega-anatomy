@@ -1,5 +1,5 @@
 {
-  "entry": "NIF.html",
+  "entry": "OMEGA.html",
   "localFile": true,
   "scenarios": [
     {
@@ -18,7 +18,7 @@
         {
           "jsFile": [
             "common.js",
-            "nif.js"
+            "omega.js"
           ]
         }
       ]
