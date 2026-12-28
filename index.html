@@ -129,6 +129,7 @@
     </div>
     <div class="stage-badge" id="stageBadge"><b id="badgeName"></b><span id="badgeNote"></span><div class="scale" id="badgeScale" aria-hidden="true"><i></i><span></span></div></div>
     <button type="button" class="target-call" id="targetCall" hidden title="Open the target view, drawn 1000 times larger"><b id="callName"></b><span>Open the target view</span></button>
+    <div class="cmp-tags" id="cmpTags" hidden></div>
     <svg class="triad" id="triad" viewBox="-42 -42 84 84" aria-label="Orientation. Click an axis to look along it." role="group"></svg>
       <div class="loupe" id="loupe" aria-hidden="true" hidden><span></span><canvas></canvas></div>
       <div id="notice" hidden></div>
@@ -348,7 +349,8 @@ function checkData(subNames) {
     if (!l.length) console.error(`No tag on ${where}`);
     for (const t of l) if (!tagOk(t)) console.error(`Unknown tag "${t}" on ${where}`);
   }
-  const cited = new Set([...allRows().flatMap((r) => (r[1] == null ? [] : tagList(r[1]))), ...DOCS.PARTS.flatMap((p) => p.sources || [])]);
+  const cited = new Set([...allRows().flatMap((r) => (r[1] == null ? [] : tagList(r[1]))), ...DOCS.PARTS.flatMap((p) => p.sources || []),
+    ...[...DOCS.LAWSON.points, ...DOCS.LAWSON.curves].flatMap((x) => tagList(x.tag))]);
   for (const s of DOCS.SOURCES) {
     if (!cited.has(s.id) && !s.background) console.error(`Source ${s.id} is cited by nothing: cite it, or mark it background: true`);
     if (!s.who || !s.title) console.error(`Source ${s.id} needs who published it and a title`);
@@ -703,9 +705,9 @@ if (solids.length > 4095) console.error(`${solids.length} meshes: the pick buffe
 // and shadow thresholds look alike at every scale. Only the active stage is ever drawn, picked, framed or exploded.
 const STAGE_VIEW = {
   path: { az: -90, el: 14, zMax: 120, light: 1.4 },
-  chamber: { az: HOME_AZ, el: 16, zMax: 6000, core: 0.6, floor: true },
-  target: { az: HOME_AZ, el: 16, zMax: 900, cut: true, light: 0.8 },
-  compare: { az: -90, el: 12, zMax: 900, cut: true, light: 0.7 },
+  chamber: { az: HOME_AZ, el: 16, zMax: 6000, core: 0.25, light: 1.75, floor: true },
+  target: { az: HOME_AZ, el: 16, zMax: 900, cut: true, light: 1 },
+  compare: { az: -90, el: 12, zMax: 900, cut: true, light: 1, pad: 1.26 },
 };
 const STAGE = {};
 for (const doc of DOCS.STAGES) {
@@ -1008,12 +1010,14 @@ function startGlide(dur, delay = 0) { glide = reduce.matches || !dur ? null : { 
 // Any camera input takes over where the camera is: a glide never fights the user.
 function stopGlide() { if (glide) { setTo(goal, view); glide = null; } }
 // Home frames everything of the stage; the target view leaves its light out, and its long arms on a narrow screen.
-const homePieces = () => here().pieces.filter((pc) => !(state.stage === 'target' && (isLight(pc.userData.part) || (W < H && pc.userData.part === 'arms'))));
+// The comparison leaves room for the two names above its halves.
+const homePad = () => (here().pad ? here().pad * (narrow() ? 1.25 : 1) : 1.08);
+const homePieces = () => here().pieces.filter((pc) => !(state.stage === 'target' && isLight(pc.userData.part)));
 function homeView(cut = false) {
   goal.az = here().az; goal.el = here().el;
   // Home frames where the pieces are headed (exploded or not); the line fade keeps the assembled zoom as its yardstick.
 
-  frameParts(homePieces(),1.08);
+  frameParts(homePieces(),homePad());
   if (!state.explode) home.zoom = goal.zoom;
   if (cut) setTo(view, goal); else startGlide(0.8);
 }
@@ -1213,13 +1217,13 @@ function setExplode(on,frame=true) {ov.dirty = true;
   $('spreadWrap').hidden = !state.explode;
   announce(state.explode ? 'Exploded' : state.cut ? 'Front opened' : 'Assembled');
   // An explicit action may move the camera; once the user has turned the view, it stays where they put it.
-  if (iso.part) frameIsolated(0.6); else if (frame&&homed) {frameParts(homePieces(),1.08);startGlide(.8)}
+  if (iso.part) frameIsolated(0.6); else if (frame&&homed) {frameParts(homePieces(),homePad());startGlide(.8)}
   dirty = true;
 }
 function setSpread(v) {
   v = clamp(+v, 0.4, 2.5);
   if (iso.apart) { iso.apartSpread = v; $('sApart').value = v; $('oApart').textContent = `${v.toFixed(1)}×`; frameIsolated(0.4); }
-  else { state.spread = v; $('sSpread').value = v; $('oSpread').textContent = `${v.toFixed(1)}×`; if (homed && !iso.part) {frameParts(homePieces(),1.08);startGlide(.5)} }
+  else { state.spread = v; $('sSpread').value = v; $('oSpread').textContent = `${v.toFixed(1)}×`; if (homed && !iso.part) {frameParts(homePieces(),homePad());startGlide(.5)} }
   dirty = true;
 }
 function frameIsolated(dur = 0, delay = 0) {
@@ -1261,7 +1265,7 @@ function endInspect() {
   Object.assign(iso, { part: null, focus: null, apart: false, step: null, pins: [], hot: null, history: [] });
   state.select = was;
   refreshPieces(); refreshLit(); renderIsobar(); renderList(); renderRecord();
-  if (iso.saved) { const {az,el}=goal;setTo(goal, iso.saved);if(az!==goal.az||el!==goal.el){goal.az=az;goal.el=el;frameParts(homePieces(),1.08);} startGlide(1.2); } else homeView();
+  if (iso.saved) { const {az,el}=goal;setTo(goal, iso.saved);if(az!==goal.az||el!==goal.el){goal.az=az;goal.el=el;frameParts(homePieces(),homePad());} startGlide(1.2); } else homeView();
   focusRecord();
   announce('Back to the assembly');
 }
@@ -1729,7 +1733,7 @@ function showPane(tab){
 function preset(v){
  const angles={iso:[here().az,here().el],front:[-90,0],right:[0,0],back:[90,0],left:[180,0],top:[-90,89.99],bottom:[-90,-89.99]};
  [goal.az,goal.el]=angles[v];touched=true;
- if(iso.part)frameIsolated(.6);else{frameParts(homePieces(),1.08);startGlide(.6)}
+ if(iso.part)frameIsolated(.6);else{frameParts(homePieces(),homePad());startGlide(.6)}
 }
 function fold(which,on){
  app.classList.toggle('fold-'+which,on);
@@ -2127,11 +2131,11 @@ function subPoint(sub){
   return null;
 }
 // The target is a speck in the chamber: a label at the centre says so and opens its own view.
-function hideCallout() { $('targetCall').hidden = true; $('callLine').setAttribute('visibility', 'hidden'); }
+function hideCallout() { $('cmpTags').hidden = true; $('targetCall').hidden = true; $('callLine').setAttribute('visibility', 'hidden'); }
 function layoutCallout() {
   hideCallout();
   const open = state.cut || (vessel && vessel.parts.every((p) => hiddenParts.has(p.id)));
-  if (state.stage !== 'chamber' || pending || iso.part || state.explode || !open || hiddenParts.has('target')) return;
+  if (state.stage !== 'chamber' || pending || iso.part || state.explode || !open || hiddenParts.has('speck')) return;
   const call = $('targetCall'), cr = canvas.getBoundingClientRect(), ins = insets(), at = toClient(new V3());
   const x = at[0] - cr.left, y = at[1] - cr.top;
   if (x < 20 || x > W - 20 || y < ins.t || y > H - ins.b) return;
@@ -2152,7 +2156,28 @@ function layoutCallout() {
   }
   hideCallout();
 }
-function layoutOverlay() { layoutCallout(); layoutLeader(); }
+// The two halves of the comparison carry a name above them, shown while the drawing is still and assembled.
+function layoutCompare() {
+  const box = $('cmpTags');
+  if (state.stage !== 'compare' || pending || iso.part || state.explode) { box.hidden = true; return; }
+  if (!box.childElementCount) for (const [group, name, text] of PAGE.compare) { const t = el('div', 'cmp-tag'); t.dataset.group = group; t.append(el('b', '', name), el('span', '', text)); box.append(t); }
+  box.hidden = false;
+  const cr = canvas.getBoundingClientRect(), ins = insets();
+  const blocks = ['rowExplore', 'navCluster', 'triad', 'gSelected', 'stageBadge'].map((id) => $(id).getBoundingClientRect()).filter((r) => r.width);
+  for (const t of box.children) {
+    const b = new THREE.Box3(); for (const pc of here().pieces) if (partById.get(pc.userData.part).group === t.dataset.group) b.union(pc.userData.restBox);
+    const c = b.getCenter(new V3()), at = toClient(new V3(c.x, c.y, b.max.z)), low = toClient(new V3(c.x, c.y, b.min.z)), w = t.offsetWidth, h = t.offsetHeight, x = clamp(at[0] - cr.left - w / 2, 8, W - 8 - w);
+    // Above the drawing, or below it where the controls are in the way.
+    t.style.visibility = 'hidden';
+    for (const y of [Math.min(at[1], low[1]) - cr.top - h - 6, Math.max(at[1], low[1]) - cr.top + 6]) {
+      const r = { left: cr.left + x, top: cr.top + y, right: cr.left + x + w, bottom: cr.top + y + h };
+      if (y < ins.t || y + h > H - ins.b || blocks.some((k) => k.left < r.right + 4 && k.right > r.left - 4 && k.top < r.bottom + 4 && k.bottom > r.top - 4)) continue;
+      t.style.left = x + 'px'; t.style.top = y + 'px'; t.style.visibility = 'visible'; break;
+    }
+  }
+  ov.shown = true;
+}
+function layoutOverlay() { layoutCallout(); layoutCompare(); layoutLeader(); }
 function hideLeader() { $('leader').setAttribute('visibility', 'hidden'); $('leaderEnd').setAttribute('visibility', 'hidden'); }
 function layoutLeader() {
   ov.dirty=false;
@@ -2484,7 +2509,7 @@ function applyLink(hash, back = false) {
   closeInstall();
   const cut=here().canCut&&(q.has('cut')?q.get('cut')!=='0':!!here().cut),explode=q.has('explode')&&here().canExplode;
   setBeams(q.get('beams')!=='0');state.cut=cut; setExplode(explode);setGhost(q.get('ghost')!=='0');
-  if (state.explode) {state.spread=clamp(+q.get('explode')||1,.4,2.5);$('sSpread').value=state.spread;$('oSpread').textContent=state.spread.toFixed(1)+'×';if(!q.has('part'))frameParts(homePieces(),1.08)}
+  if (state.explode) {state.spread=clamp(+q.get('explode')||1,.4,2.5);$('sSpread').value=state.spread;$('oSpread').textContent=state.spread.toFixed(1)+'×';if(!q.has('part'))frameParts(homePieces(),homePad())}
   const part = q.get('part');
   if (part && partById.has(part)) {
     const list = piecesOf.get(part), w = q.get('piece');

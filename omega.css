@@ -1,4 +1,4 @@
-/* NIF: scale control, badge, target label, beams switch and record styles inside the shared workbench. */
+/* OMEGA: scale control, badge, target label, beams switch and record styles inside the shared workbench. */
 #strip .brand .brand-mark{filter:none}
 #inspPanel[data-tab=machine] > #inspBody{position:relative;isolation:isolate}
 #inspPanel .chamber-art{
@@ -6,7 +6,7 @@
  right:4%;top:14px;width:84px;height:84px;transform:none;filter:none;
  fill:none;stroke:var(--art-line, #a4d8ff);stroke-width:1.1;
 }
-#inspPanel .chamber-art .quad{stroke-width:1.6}
+#inspPanel .chamber-art .net{stroke-width:1.6}
 #inspPanel .chamber-art .beam{stroke:var(--art-accent, #6adaee);stroke-width:1.1;opacity:.75}
 #inspPanel .chamber-art .core{fill:var(--art-accent, #6adaee);stroke:none}
 #inspPanel .chamber-art .rim{stroke-width:1.4}
@@ -41,6 +41,10 @@
 .target-call b{font-size:13px;font-weight:600}
 .target-call span{color:var(--hi-text)}
 .target-call span::after{content:" →"}
+.cmp-tags{position:absolute;inset:0;z-index:3;pointer-events:none}
+.cmp-tag{position:absolute;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 10px;border:1px solid var(--edge);border-radius:9px;background:var(--card);color:var(--ink);font:400 12px/1.3 var(--sans);white-space:nowrap}
+.cmp-tag b{font-size:13px;font-weight:600}
+@media(max-width:960px){.cmp-tag{padding:3px 7px}.cmp-tag b{font-size:12px}.cmp-tag span{display:none}}
 .target-call:hover{border-color:var(--hi)}
 #overlay #callLine{stroke-width:1.2;opacity:.85}
 #tree .stage-head{list-style:none;margin:14px 0 4px;border-top:1px solid var(--edge);padding-top:10px}

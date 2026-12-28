@@ -262,7 +262,7 @@
     {
       const K = D.compare, group = (x) => { const g = new THREE.Group(); g.position.set(x, 0, 0); rootGroup.add(g); return g; }, L = group(K.omegaX), Rr = group(K.nifX), wall = 0.12, hh = K.hohlH / 2;
       add(piece('cmpCapsule', 'OMEGA', L, { apart: V(-1.5, 0, 0) }), new THREE.SphereGeometry(c.outer, 48, 32).rotateX(Math.PI / 2), 'plastic', 'Capsule, whole');
-      add(piece('cmpBeams', 'OMEGA', L), merge(BEAMS.map((b) => thin(b, c.outer + 0.01, 3.7, 0.06, 12))), 'uv', '60 beams on the capsule');
+      add(piece('cmpBeams', 'OMEGA', L), merge(BEAMS.map((b) => thin(b, c.outer + 0.01, 3.7, 0.08, 12))), 'uv', '60 beams on the capsule');
       const can = [[K.hohlR - wall, 0.004], [K.hohlR, 0.004], [K.hohlR, hh], [K.hole, hh], [K.hole, hh - wall], [K.hohlR - wall, hh - wall]], flip = (p) => p.map(([r, z]) => [r, -z]).reverse();
       const ho = piece('cmpHohlraum', 'NIF', Rr, { apart: V(0, 0, 0) });
       for (const s of [1, -1]) {
@@ -299,9 +299,12 @@
         add(pc, lieX(merge([ring(r + 0.16, r + 0.22, L + 0.1, -L / 2 - 0.05), ring(r + 0.01, r + 0.3, 0.09, -L / 2 - 0.14), ring(r + 0.01, r + 0.3, 0.09, L / 2 + 0.05)])), 'steel', 'Amplifier head', { ex: V(0, 0, 3) });
       };
       const diskAmp = (label, x, z, mm) => {
-        const pc = piece('diskAmps', label, at(x, z)), r = mm / 280 * 0.7, pitch = r * 1.05 + 0.12, L = 4 * pitch + 0.3, d = new THREE.CylinderGeometry(1, 1, 0.09, 36).rotateZ(Math.PI / 2).scale(1, r * 1.02, r * 1.85).rotateY(56 * DEG);
+        const pc = piece('diskAmps', label, at(x, z)), r = mm / 280 * 0.7, pitch = r * 1.05 + 0.12, L = 4 * pitch + 0.3, d = new THREE.CylinderGeometry(1, 1, 0.09, 36).rotateZ(Math.PI / 2).scale(1, r * 1.85, r * 1.02).rotateZ(56 * DEG);
         addInst(pc, d, 'slab', seq(4, (i) => shift((i - 1.5) * pitch, 0, 0)), '4 glass disks');
-        addInst(pc, new THREE.CylinderGeometry(0.04, 0.04, L, 10).rotateZ(Math.PI / 2), 'lamp', [-1, 1].flatMap((s) => seq(5, (i) => shift(0, s * (r * 1.02 + 0.12), (i - 2) * r * 0.42))), 'Flashlamps', { ex: V(0, 0, 2.1) });
+        // Lamps on both sides, facing the tilted disks (S2): 12 long ones along the beam, or 80 short ones across it.
+        const along = mm === 150, w = r * 1.02 + 0.13;
+        addInst(pc, along ? new THREE.CylinderGeometry(0.035, 0.035, L, 10).rotateZ(Math.PI / 2) : new THREE.CylinderGeometry(0.022, 0.022, 2 * r + 0.2, 8).rotateX(Math.PI / 2), 'lamp',
+          [-1, 1].flatMap((s) => (along ? seq(6, (i) => shift(0, s * w, (i - 2.5) * r * 0.38)) : seq(40, (i) => shift((i - 19.5) * L / 41, s * w, 0)))), 'Flashlamps', { ex: V(0, 0, 2.1) });
         add(pc, lieX(plate(2 * r + 0.62, 2 * r + 0.62, L + 0.1, [[0, 0, 2 * r + 0.5, 2 * r + 0.5]], -L / 2 - 0.05)), 'steel', 'Amplifier case', { ex: V(0, 0, 4.4) });
       };
       const filter = (label, x0, x1, z, a, b) => { // a, b: beam at low x and at high x, mm
@@ -323,7 +326,7 @@
       const cx = piece('crystals', 'Before the shield wall', at(14.3, up)), fr = (x) => lieX(ring(w + 0.02, w + 0.17, 0.1, x - 0.05, 40));
       [['Polariser', 'crystal2', -1.2, -2.4], ['Doubler crystal', 'crystal', -0.35, -0.9], ['Tripler crystal', 'ice', 0.2, 0.6], ['Second tripler crystal', 'ice', 0.75, 2.1]].forEach(([sub, tone, x, dx]) => { add(cx, lieX(cyl(w + 0.015, w + 0.015, 0.09, x - 0.045, 40)), tone, sub, { ex: V(dx, 0, 0) }); add(cx, fr(x), 'steel2', sub, { ex: V(dx, 0, 0) }); });
       add(piece('wall', 'Between the two bays', at(16.3, up)), lieX(plate(4.4, 3.4, 0.5, [[0, 0, 1.7, 1.7]], -0.25)), 'concrete', 'Concrete wall');
-      const tr = piece('transport', 'In the target bay', at(0, 0)), exX = 20.6, low2 = -0.4, endX = 13.4;
+      const tr = piece('transport', 'In the target bay', at(0, 0)), exX = 20.6, low2 = -4.9, endX = 13.4;
       add(tr, lieX(merge([cyl(w + 0.015, w + 0.015, 0.08, 17.9, 40)])).translate(0, 0, up), 'crystal2', 'Polarisation rotator'); add(tr, lieX(ring(w + 0.02, w + 0.17, 0.1, 17.89, 40)).translate(0, 0, up), 'steel2', 'Polarisation rotator');
       mir(tr, exX, up, -135, 1.6); mir(tr, exX, low2, 135, 1.6);
       const li = piece('pathLight', 'Oscillator to target', at(0, 0));
