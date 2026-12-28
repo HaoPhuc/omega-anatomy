@@ -1,14 +1,18 @@
-# STATUS (resume here)
-
-Updated 2026-12-25.
+# Status
 
 ## Done
-- Folder set up from the shared workbench. The page starts from the four-view version of the NIF study.
+
+- Research notes with links in `research/`
+- Beam directions, geometry and data for four views
+- README, AGENTS and THIRD-PARTY
 
 ## Next
-- Research notes in `research/facility.md` and `research/target.md`.
-- Then `ports.js` (beam directions), `data.js`, `machine.js`, page text, checks, review, hub images.
 
-## Plan
-- Four views at their own scale: beam path (no scale), chamber (home), target (1000 times larger), and direct drive next to indirect drive at one scale.
-- Work with absolute paths. Neighbouring machine folders are read only.
+1. Adapt the machine checks, then run every suite
+2. Look at both screen sizes in four themes
+3. Independent review of the numbers
+4. Renders and entry for the hub
+
+## Open questions
+
+See **Open data gaps** in `AGENTS.md`.
